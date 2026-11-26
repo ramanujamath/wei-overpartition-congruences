@@ -1,0 +1,40 @@
+\section{Periodicity for every prime $p\ge5$}\label{sec:uniform}
+
+For $p\in\{13,17\}$, \cref{thm:periods} gives a period $p(p^2-1)$ that is independent of $Q$. Without any
+eigenform information, finite-dimensional linear algebra still gives a period independent of $Q$ for every
+$p\ge5$, only a much larger one. For $s\ge1$ put
+\[
+  \mathcal L_p(s)=p^{\lceil\log_ps\rceil}\,\lcm_{1\le i\le s}(p^i-1).
+\]
+Every element of $\mathrm{GL}_s(\F_p)$ has order dividing $\mathcal L_p(s)$. Indeed, its semisimple part has
+eigenvalues in extensions of degree at most $s$, and its unipotent part has order dividing
+$p^{\lceil\log_ps\rceil}$.
+
+\begin{theorem}\label{thm:uniform}
+Let $p\ge5$ and $Q\ne p$ be odd primes, and put $\mathcal L_p=\mathcal L_p(2(d_p+1))$. For every $n\ge1$ with
+$\leg np=\eps_p$ and every $j\ge0$,
+\[
+  \op\bigl(4Q^{2(j+\mathcal L_p)}n\bigr)\equiv\op\bigl(4Q^{2j}n\bigr)\pmod p .
+\]
+No condition $Q\nmid n$ is needed.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:lift}, $B_p$ lies in the space $\Mp$ of reductions of $p$-integral forms in $M_{k_p+1/2}(\G4)$,
+which has dimension $r=d_p+1$ (\cref{lem:basis}). Let $T_Q$ be the endomorphism of $\Mp$ induced by
+$T(Q^2)$, and let $\ell_j\in\Mp^*$ be the functional $f\mapsto\coef{Q^{2j}n}f$. For $j\ge1$ the index
+$Q^{2j}n$ is divisible by $Q$, so \eqref{eq:hecke} with $Q^{k_p-1}\equiv1$ and $Q^{2k_p-1}\equiv Q$ gives
+$\ell_{j+1}=T_Q^*\ell_j-Q\ell_{j-1}$. Thus $(\ell_{j+1},\ell_j)$ is obtained by iterating the invertible block
+matrix $\left(\begin{smallmatrix}T_Q^*&-Q\\1&0\end{smallmatrix}\right)\in\mathrm{GL}_{2r}(\F_p)$, whose order divides
+$\mathcal L_p$. Hence $\coef{Q^{2j}n}B_p$ is periodic in $j$ with period dividing $\mathcal L_p$. On the class
+$\leg np=\eps_p$ we have $\coef{Q^{2j}n}B_p\equiv2\eps_pQ^{2j}n\,\op(4Q^{2j}n)$. Since $p-1\mid\mathcal L_p$, we
+have $Q^{2\mathcal L_p}\equiv1$, and the factor can be cancelled.
+\end{proof}
+
+\begin{remark}
+For $p=13$ and $17$ one has $2(d_p+1)=98$ and $162$, and $\mathcal L_p$ is astronomically larger than the
+periods of \cref{tab:periods}. The point of \cref{thm:uniform} is only that a period exists that is
+independent of~$Q$. The existence of some finite period is a general phenomenon for vectors in
+finite-dimensional Hecke modules (compare Boylan--Swati \cite{BoylanSwati}). What is specific here is
+that \cref{thm:lift} provides the finite-dimensional module.
+\end{remark}

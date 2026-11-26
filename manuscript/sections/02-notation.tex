@@ -1,0 +1,252 @@
+\section{Notation and conventions}\label{sec:notation}
+
+\subsection{General conventions}\label{subsec:general}
+Throughout, $\tau$ lies in the upper half-plane $\Hp$, $q=e^{2\pi i\tau}$, and $D=q\,\frac{d}{dq}$.
+For a formal series $f=\sum_n c(n)q^n$ we write $\coef{n}f=c(n)$ and put $c(x)=0$ whenever $x$ is
+not a nonnegative integer. The letter $p$ always denotes a prime. The ring $\Zp$ is the
+localization of $\Z$ at $p$, and a series is \emph{$p$-integral} if its coefficients lie in $\Zp$. A
+congruence $f\equiv g\pmod p$ between $p$-integral series is meant coefficientwise. For an odd
+prime $\ell$ the Legendre symbol $\leg{a}{\ell}$ is $0$ when $\ell\mid a$. For an integer $D_0$ that is
+$\equiv0,1\pmod4$, $\leg{D_0}{\cdot}$ is the Kronecker symbol. If $D_0$ is a fundamental
+discriminant, $\chi_{D_0}=\leg{D_0}{\cdot}$ is the associated primitive quadratic character, and
+$\chi_1$ is the trivial character. The principal character modulo $4$ is $\chi_0^{(4)}$.
+
+For a prime $p\ge5$ we fix
+\begin{equation}\label{eq:pconst}
+  m_p=\frac{p+1}{2},\quad \eps_p=(-1)^{m_p},\quad h_p=m_p^2,\quad d_p=h_p-1,\quad
+  k_p=2d_p+1=\frac{p^2+2p-1}{2}.
+\end{equation}
+Thus $k_p+\tfrac12=p(p+2)/2$. One checks that $k_p$ is odd, $k_p-1\equiv0\pmod{p-1}$ and
+$2k_p-1\equiv1\pmod{p-1}$. For $p=13$ and $p=17$, $(d_p,k_p)=(48,97)$ and $(80,161)$.
+
+\subsection{Theta series and forms of weight two}\label{subsec:theta}
+Let
+\[
+  \Th(\tau)=\sum_{r\in\Z}q^{r^2},\qquad \Thm(\tau)=\Th(\tau+\tfrac12)=\sum_{r\in\Z}(-1)^rq^{r^2},
+\]
+so that $\sum_{n\ge0}\op(n)q^n=1/\Thm$ by \eqref{eq:genfun}. With Dedekind's eta function
+$\eta(\tau)=q^{1/24}\prod_{m\ge1}(1-q^m)$ we define
+\begin{equation}\label{eq:YFZ}
+  Y=\Th^4=\frac{\eta(2\tau)^{20}}{\eta(\tau)^8\eta(4\tau)^8},\qquad
+  F=\frac{\eta(4\tau)^8}{\eta(2\tau)^4}=\sum_{\substack{n\ge1\\ n\ \mathrm{odd}}}\sigma_1(n)q^n,\qquad
+  Z=Y-16F=(\Thm)^4=\frac{\eta(\tau)^8}{\eta(2\tau)^4},
+\end{equation}
+and $J=Y/Z$. Here $Y$, $F$ and $Z$ are holomorphic modular forms of weight $2$ on $\G4$ with
+trivial character, and $J$ is a modular function. Write
+\begin{equation}\label{eq:Aseries}
+  A=\sum_{n\ge0}a(n)q^n=\sum_{n\ge0}\op(4n)q^n .
+\end{equation}
+
+\begin{lemma}[Four-dissection]\label{lem:dissection}
+One has $A=\Th^3/Z=J/\Th$.
+\end{lemma}
+
+\begin{proof}
+Write $\Th(q)$ and $\Th(-q)$ for $\Th$ and $\Thm$. We use the classical identities
+$\Th(q)\Th(-q)=\Th(-q^2)^2$ and $\Th(q)^2+\Th(-q)^2=2\Th(q^2)^2$, and the fact that the even part of
+$\Th(q)$ is $\Th(q^4)$. First,
+$1/\Th(-q)=\Th(q)/\Th(-q^2)^2$. The denominator is a series in $q^2$, so the even part of
+$1/\Th(-q)$ is $\Th(q^4)/\Th(-q^2)^2$, that is, $\sum_n\op(2n)q^n=\Th(q^2)/\Th(-q)^2$. Next,
+$\Th(q^2)/\Th(-q)^2=\Th(q^2)\Th(q)^2/\Th(-q^2)^4$. By the second identity the even part of
+$\Th(q)^2$ is $\Th(q^2)^2$, so the even part of this series is $\Th(q^2)^3/\Th(-q^2)^4$.
+Replacing $q^2$ by $q$ gives $\sum_n\op(4n)q^n=\Th(q)^3/\Th(-q)^4=\Th^3/Z$. Finally
+$J/\Th=Y/(Z\Th)=\Th^3/Z$.
+\end{proof}
+
+\begin{remark}
+The identity $A=\Th^3/Z$ is classical and is also verified to high order by the program
+\texttt{check\_lift.py}, which checks $\Thm\cdot\sum\op(n)q^n=1$ and
+$Z\cdot A=\Th^3$ with exact integers.
+\end{remark}
+
+\subsection{Eisenstein series and forms of level two}\label{subsec:eisenstein}
+For even $k\ge2$ let $E_k=1-\frac{2k}{B_k}\sum_{n\ge1}\sigma_{k-1}(n)q^n$ be the normalized
+Eisenstein series, where $B_k$ is the $k$-th Bernoulli number. Thus $E_4,E_6,\dots$ are modular forms
+on $\SL$ and $E_2$ is quasimodular. The \emph{Serre derivative} of weight $k$ is
+$\partial_kf=Df-\frac{k}{12}E_2f$. It maps modular forms of weight $k$ (integral or half-integral,
+with any multiplier) to modular forms of weight $k+2$ with the same multiplier, and it satisfies
+$\partial_{k+l}(fg)=(\partial_kf)g+f(\partial_lg)$. On level two we use
+\begin{equation}\label{eq:level2}
+  A_2(\tau)=2E_2(2\tau)-E_2(\tau)\in\Mk22,\qquad
+  \Delta_2(\tau)=\eta(\tau)^8\eta(2\tau)^8\in\Sk82,
+\end{equation}
+and we write $\Delta=\eta^{24}$ and $\Delta E_8=\sum_{n\ge1}a_{20}(n)q^n$. The graded ring
+$\bigoplus_w\Mk w2$ is $\C[A_2,E_4]$, and $\dim\Mk w2=\lfloor w/4\rfloor+1$ for even $w\ge0$.
+Since $E_4-A_2^2=192q+O(q^2)$, the forms $A_2^{w/2-2j}(E_4-A_2^2)^j$, $0\le j\le\lfloor w/4\rfloor$,
+form a basis of $\Mk w2$ that is triangular with respect to the $q$-expansion.
+
+\subsection{Forms of half-integral weight}\label{subsec:halfint}
+For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\G4$ the theta multiplier
+$\nu_\Th(\gamma)$ is defined by $\Th(\gamma\tau)=\nu_\Th(\gamma)(c\tau+d)^{1/2}\Th(\tau)$ with the principal branch
+of the square root. Explicitly $\nu_\Th(\gamma)=\leg{c}{d}\eps_d^{-1}$, where $\eps_d=1$ for
+$d\equiv1\pmod4$ and $\eps_d=i$ for $d\equiv3\pmod4$. For integers $k\ge0$ and $N\equiv0\pmod4$
+and a Dirichlet character $\chi$ modulo $N$, let $M_{k+1/2}(\G N,\chi)$ be the space of
+holomorphic functions $f$ on $\Hp$, holomorphic at all cusps, satisfying
+\[
+  f(\gamma\tau)=\chi(d)\,\nu_\Th(\gamma)^{2k+1}(c\tau+d)^{k+1/2}f(\tau)\qquad(\gamma\in\G N).
+\]
+We write $M_{k+1/2}(\G N)$ when $\chi$ is trivial, and $S_{k+1/2}$ for the cusp forms. Every form
+in this paper with no stated character has trivial~$\chi$. \emph{Kohnen's plus space}
+$M^+_{k+1/2}(\G4)$ consists of the $f\in M_{k+1/2}(\G4)$ whose coefficients vanish unless
+$(-1)^kn\equiv0,1\pmod4$ \cite{Kohnen80}.
+
+\begin{lemma}[Basis of $M_{k+1/2}(\G4)$]\label{lem:basis}
+For every $k\ge0$ the forms $\Th^{2k+1-4j}F^j$, $0\le j\le\lfloor k/2\rfloor$, form a basis of
+$M_{k+1/2}(\G4)$, and $\Th^{2k+1-4j}F^j=q^j+O(q^{j+1})$. In particular, for odd $k=2d+1$ the forms
+\[
+  G_j=\Th^3Y^{d-j}F^j\qquad(0\le j\le d)
+\]
+form a basis. If $f\in M_{k+1/2}(\G4)$ is $p$-integral, its coordinates in this basis are $p$-integral.
+\end{lemma}
+
+\begin{proof}
+The basis statement is classical (see Cohen~\cite{Cohen75} and Koblitz's book); it also follows
+from $\dim M_{k+1/2}(\G4)=1+\lfloor k/2\rfloor$ together with the triangularity
+$\Th=1+O(q)$, $F=q+O(q^2)$. The coordinates are obtained by unitriangular elimination over $\Z$,
+which proves the integrality statement.
+\end{proof}
+
+\subsection{Operators on $q$-series and on modular forms}\label{subsec:operators}
+On formal series, for $d\ge1$,
+\[
+  \Bigl(\sum c(n)q^n\Bigr)\Big|U(d)=\sum c(dn)q^n,\qquad \Bigl(\sum c(n)q^n\Bigr)\Big|V(d)=\sum c(n)q^{dn}.
+\]
+For $L\in\{4,8\}$ and a residue $r\bmod L$ we define the residue-class projector
+\begin{equation}\label{eq:proj}
+  \Pi_{L,r}f(\tau)=\frac1L\sum_{j=0}^{L-1}\zeta_L^{-rj}f\bigl(\tau+\tfrac jL\bigr)
+  =\sum_{n\equiv r\ (L)}c(n)q^n,\qquad \zeta_L=e^{2\pi i/L}.
+\end{equation}
+
+\paragraph{Hecke operators.}
+Let $f=\sum c(n)q^n\in M_{k+1/2}(\G{4N})$ have trivial character, and let $Q\nmid 2N$ be prime.
+We normalize the Hecke operator $T(Q^2)$ by
+\begin{equation}\label{eq:hecke}
+  \coef{n}\bigl(f\,|\,T(Q^2)\bigr)=c(Q^2n)+Q^{k-1}\leg{(-1)^kn}{Q}c(n)+Q^{2k-1}c\Bigl(\frac{n}{Q^2}\Bigr).
+\end{equation}
+It preserves $M_{k+1/2}(\G{4N})$ and its cusp space, and the operators for different $Q$ commute
+\cite{Shimura73}. When $k$ is fixed and $Q\ne p$, formula~\eqref{eq:hecke} has $p$-integral
+coefficients, so it acts on reductions modulo~$p$. On integral weight $w$ we use
+$\coef{n}(f|T(Q))=c(Qn)+\chi(Q)Q^{w-1}c(n/Q)$.
+
+\paragraph{The operators $U_4$ and $W_4$.}
+On $M_{k+1/2}(\G4)$ we use $U_4=U(4)$ and the Fricke involution
+\[
+  (f|W_4)(\tau)=(-2i\tau)^{-k-1/2}f\Bigl(-\frac{1}{4\tau}\Bigr).
+\]
+Both preserve $M_{k+1/2}(\G4)$, and both commute with $T(Q^2)$ for every odd prime $Q$
+\cite{Kohnen80,ChoieKohnen}. For $U_4$ the commutation is also immediate from \eqref{eq:hecke},
+because $\leg{4n}{Q}=\leg nQ$ and $Q^2\mid4n\iff Q^2\mid n$. The transformation formulas for $\eta$
+give
+\begin{equation}\label{eq:W4}
+  \Th|W_4=\Th,\qquad F|W_4=\tfrac1{16}Y-F,\qquad Y|W_4=Y,
+\end{equation}
+where $W_4$ acts on weight-$2$ forms by $(-2i\tau)^{-2}f(-1/4\tau)$.
+
+\subsection{Cohen numbers and Hurwitz class numbers}\label{subsec:cohen}
+For an integer $r\ge1$ and $N\ge1$ with $(-1)^rN\equiv0,1\pmod4$, write $(-1)^rN=D_0f^2$ with
+$D_0$ a fundamental discriminant (or $D_0=1$) and $f\ge1$. Cohen's numbers are
+\begin{equation}\label{eq:cohenH}
+  H(r,N)=L(1-r,\chi_{D_0})\sum_{d\mid f}\mu(d)\chi_{D_0}(d)\,d^{r-1}\sigma_{2r-1}(f/d),
+\end{equation}
+with $H(r,N)=0$ if $(-1)^rN\equiv2,3\pmod4$ and $H(r,0)=\zeta(1-2r)$. Here
+$L(1-r,\chi)=-B_{r,\chi}/r$ is given by the generalized Bernoulli numbers. For $r\ge2$, Cohen
+\cite{Cohen75} proved that
+\[
+  \Hc_r=\sum_{N\ge0}H(r,N)q^N\in M^+_{r+1/2}(\G4),\qquad
+  \Hc_r\,|\,T(Q^2)=(1+Q^{2r-1})\Hc_r\quad(Q\ \text{odd prime}).
+\]
+For $r=1$, $H(N)=H(1,N)$ is the Hurwitz class number: the number of $\SL$-classes of positive definite
+binary quadratic forms of discriminant $-N$, where classes of multiples of $x^2+y^2$ and of $x^2+xy+y^2$
+count with weight $1/2$ and $1/3$. Here $H(0)=-1/12$, $H(3)=1/3$ and $H(4)=1/2$. We write
+$\Hu=\sum_{N\ge0}H(N)q^N$ only as a formal series; its modular completion is not needed.
+
+\subsection{Shimura lifts}\label{subsec:shimura}
+Let $k\ge2$, let $t\ge1$ be squarefree and let $f=\sum c(n)q^n\in S_{k+1/2}(\G4)$. The
+(full-space) Shimura lift of index $t$ is
+\begin{equation}\label{eq:shimura}
+  \Sh_t(f)=\sum_{n\ge1}\Bigl(\sum_{d\mid n}\psi_{t,k}(d)\,d^{k-1}c\Bigl(\frac{tn^2}{d^2}\Bigr)\Bigr)q^n,
+  \qquad \psi_{t,k}(d)=\chi_0^{(4)}(d)\leg{(-1)^kt}{d}.
+\end{equation}
+By Shimura~\cite{Shimura73} and Niwa, $\Sh_t(f)\in S_{2k}(\G2)$, and
+$\Sh_t(f|T(Q^2))=\Sh_t(f)|T(Q)$ for every odd prime~$Q$. For primes dividing $t$ see
+Purkait~\cite[Prop.~3.2]{Purkait}. On Kohnen's plus space one uses instead
+\[
+  \Sh_t^+(f)=\sum_{n\ge1}\Bigl(\sum_{d\mid n}\leg{D_0}{d}d^{k-1}c\Bigl(\frac{|D_0|n^2}{d^2}\Bigr)\Bigr)q^n,
+  \qquad D_0=(-1)^kt\ \text{fundamental},
+\]
+which has no factor $\chi_0^{(4)}$ and maps $S^+_{k+1/2}(\G4)$ to $S_{2k}(\SL)$ Hecke-equivariantly
+\cite{Kohnen80}. The two normalizations are genuinely different. We use exactly three instances:
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$k$ & $t$ & character on $d$ & target\\
+\midrule
+$10$ & $1$ & $1$ (plus space, $\Sh_1^+$) & $S_{20}(\SL)$\\
+$97$ & $2$ & $\psi_{2,97}=\chi_{-8}$ & $S_{194}(\G2)$\\
+$161$ & $5$ & $\psi_{5,161}=\chi_{-20}$ & $S_{322}(\G2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last two cases $\psi$ is the primitive character of discriminant $-8$, respectively $-20$,
+and vanishes at even $d$. For example, for the form $\mathcal S$ of \cref{sec:mod23} one has
+$\coef{2}\Sh_1^+(\mathcal S)=s(4)+2^9s(1)=456$, whereas inserting $\chi_0^{(4)}$ would give $s(4)=-56$.
+
+\subsection{Modular forms modulo $p$}\label{subsec:modp}
+For a congruence subgroup $\Gamma$, a weight $w$ and a prime $p$, a \emph{modular form modulo $p$}
+of weight $w$ is the reduction of a $p$-integral modular form of weight $w$ (with the multiplier
+specified in context). We use the following standard facts.
+
+\begin{enumerate}[label=(M\arabic*)]
+\item\label{M:sturm} \emph{Sturm's theorem} \cite{Sturm}. Let $f$ be a modular form of integral weight
+  $w$ on $\G N$ with a Dirichlet character, with coefficients in the ring of integers of a number
+  field, and let $\mathfrak p$ be a prime ideal. If $\coef nf\in\mathfrak p$ for all
+  $n\le w[\SL:\G N]/12$, then $f\equiv0\pmod{\mathfrak p}$.
+\item\label{M:eis} \emph{Eisenstein congruences.} For $p\ge5$, $E_{p-1}$ and $E_{p+1}$ are
+  $p$-integral, $E_{p-1}\equiv1$ and $E_{p+1}\equiv E_2\pmod p$.
+\item\label{M:theta} \emph{Theta operator.} For a form $f$ of weight $w$ (integral or
+  half-integral) and $p\ge5$ put
+  \begin{equation}\label{eq:thetaop}
+    \vth_{p,w}f=E_{p-1}\,\partial_wf+\frac{w}{12}E_{p+1}f .
+  \end{equation}
+  This is a modular form of weight $w+p+1$ with the same multiplier, and by \ref{M:eis}
+  $\vth_{p,w}f\equiv Df\pmod p$ whenever $f$ and $w/12$ are $p$-integral. When we iterate, the weight is
+  updated at each step, and we write $\vth_p^r$.
+\item\label{M:filt} \emph{Filtration.} For a form $f$ modulo $p$ on $\G N$ with $p\nmid N$ and
+  $p\ge5$, its filtration $w(f)$ is the least weight in which $f$ occurs. If $f$ occurs in weights
+  $w$ and $w'$, then $w\equiv w'\pmod{p-1}$ \cite{Katz73}.
+\end{enumerate}
+
+\subsection{Index of symbols}
+\begin{center}
+\small
+\begin{longtable}{>{$}l<{$}p{0.72\textwidth}}
+\toprule
+\text{symbol} & meaning\\
+\midrule
+\op(n),\ a(n) & overpartition numbers; $a(n)=\op(4n)$\\
+\Th,\ \Thm & $\sum q^{r^2}$ and $\Th(-q)$\\
+Y,F,Z,J & $\Th^4$, $\eta(4\tau)^8/\eta(2\tau)^4$, $Y-16F=(\Thm)^4$, $Y/Z$ \eqref{eq:YFZ}\\
+A & $\sum a(n)q^n=\Th^3/Z$\\
+m_p,\eps_p,h_p,d_p,k_p & constants attached to $p$ \eqref{eq:pconst}\\
+B_p & filtered form, $\coef nB_p\equiv(n^{m_p}+\eps_pn)a(n)$ (\cref{sec:lift})\\
+W_p & polynomial with $B_p\equiv\Th^3W_p(Y,F)$ (\cref{thm:lift})\\
+G_j & basis $\Th^3Y^{d-j}F^j$ of $M_{k+1/2}(\G4)$, $k=2d+1$\\
+\partial_k,\ \vth_{p,w} & Serre derivative, theta operator modulo $p$ \eqref{eq:thetaop}\\
+A_2,\Delta_2 & $2E_2(2\tau)-E_2(\tau)$, $\eta(\tau)^8\eta(2\tau)^8$\\
+\Pi_{L,r} & projection to $n\equiv r\pmod L$ \eqref{eq:proj}\\
+T(Q^2),T(Q) & Hecke operators \eqref{eq:hecke}\\
+U(d),V(d),U_4,W_4 & index operators; $U_4=U(4)$; Fricke involution\\
+H(r,N),\Hc_r & Cohen numbers and Cohen's series of weight $r+\frac12$\\
+H(N),\Hu & Hurwitz class numbers and their formal generating series\\
+\Sh_t,\Sh_t^+ & Shimura lifts \eqref{eq:shimura}\\
+\mathcal U,\mathcal S,s(n) & plus-space forms of weight $21/2$ (\cref{sec:mod23})\\
+C_{17},C_{23} & Wei's extraction polynomials (\cref{sec:mod17,sec:mod23})\\
+\Lambda_p,e_{p,\lambda} & $T(9)$-eigenvalues and spectral components (\cref{sec:packets})\\
+\alpha_{p,\lambda}(Q) & Hecke eigenvalue of $e_{p,\lambda}$ at $Q$\\
+\Vp_p & the packet $\bigoplus_\lambda\F_pe_{p,\lambda}$\\
+\Psi_{p,\lambda} & Shimura image of $e_{p,\lambda}$ (\cref{sec:shimura})\\
+f_{13,\lambda},f_{17,5} & explicit level-two forms (\cref{sec:shimura})\\
+N_p & projector to indices $n$ with $\leg np=-1$\\
+\bottomrule
+\end{longtable}
+\end{center}

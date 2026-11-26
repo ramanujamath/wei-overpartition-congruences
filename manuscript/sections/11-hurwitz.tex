@@ -1,0 +1,86 @@
+\section{The Eisenstein component and Hurwitz class numbers}\label{sec:hurwitz}
+
+In this section $(p,k)\in\{(13,97),(17,161)\}$. Then $k\equiv1\pmod{p-1}$, $p\nmid k$ and $p\equiv1\pmod4$. Let
+$N_p$ denote the coefficientwise projection $\sum c(n)q^n\mapsto\sum_{\leg np=-1}c(n)q^n$, which in
+particular removes all indices divisible by $p$.
+
+\begin{lemma}[Integrality and a Kummer congruence]\label{lem:kummer}
+Every coefficient $H(k,n)$ of Cohen's series $\Hc_k$ lies in $\Zp$. If $p\nmid n$, then
+\begin{equation}\label{eq:kummer}
+  H(k,n)\equiv\Bigl(1-\leg np\Bigr)H(n)\pmod p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The constant term is $\zeta(1-2k)=-B_{2k}/(2k)$. It is $p$-integral by the von Staudt--Clausen theorem,
+since $p\nmid2k$ and $(p-1)\nmid2k$. For $n>0$ with $-n=D_0f^2$, formula \eqref{eq:cohenH} expresses
+$H(k,n)$ as $L(1-k,\chi_{D_0})$ times an integer.
+
+\emph{Case $p\nmid D_0$.} By the Kummer congruences for generalized Bernoulli numbers, in the form of
+the integral Mazur measure used by Guerzhoy \cite[Props.~1--2]{Guerzhoy}, the numbers
+$(1-\chi_{D_0}(p)p^{s-1})L(1-s,\chi_{D_0})$ are $p$-integral for $s\ge1$ and depend modulo $p$ only on
+$s\bmod(p-1)$. More precisely, choose $c>1$ with $c\equiv1\pmod{|D_0|}$ and $c\equiv2\pmod p$. Then
+$(1-\chi_{D_0}(c)c^s)(1-\chi_{D_0}(p)p^{s-1})L(1-s,\chi_{D_0})$ is the $s$-th moment of an integral measure on
+$\Z_p^\times$, and the auxiliary factor is the unit $-1$ for $s\equiv1\pmod{p-1}$. Taking $s=k$ and
+$s=1$ gives $L(1-k,\chi_{D_0})\in\Zp$ and
+\[
+  L(1-k,\chi_{D_0})\equiv\bigl(1-\chi_{D_0}(p)\bigr)L(0,\chi_{D_0})\pmod p .
+\]
+We never divide by $1-\chi_{D_0}(p)$, which may vanish.
+
+\emph{Case $p\mid D_0$.} Write the conductor as $|D_0|=pm'$ with $p\nmid m'$, and use
+\[
+  L(1-k,\chi_{D_0})=-\frac1k\sum_{j=0}^k\binom kjB_j\,|D_0|^{\,j-1}\sum_{a=1}^{|D_0|}\chi_{D_0}(a)a^{k-j}.
+\]
+For $j\ge2$ the summand is $p$-integral since $v_p(B_j)\ge-1$, and for $j=1$ it is integral. For $j=0$ the
+factor $|D_0|^{-1}$ has to be compensated. Writing $\chi_{D_0}=\chi_p\chi_{m'}$ with
+$\chi_p(b)=\leg bp$ (because $p\equiv1\pmod4$), the Chinese remainder theorem gives
+\[
+  \sum_{a\bmod |D_0|}\chi_{D_0}(a)a^k\equiv\Bigl(\sum_{b\in\F_p^\times}b^{(p-1)/2+k}\Bigr)\Bigl(\sum_{u\bmod m'}\chi_{m'}(u)\Bigr)\pmod p .
+\]
+Since $k\equiv1\pmod{p-1}$, the exponent is $\equiv(p+1)/2\not\equiv0\pmod{p-1}$, so the first factor
+vanishes. Hence $L(1-k,\chi_{D_0})\in\Zp$ in this case too.
+
+Finally, if $p\nmid n$ then $p\nmid D_0f$, and modulo $p$ we have $d^{k-1}\equiv1$ and
+$\sigma_{2k-1}(u)\equiv\sigma_1(u)$ for $p\nmid u$. Formula \eqref{eq:cohenH} with $r=1$ is the classical
+formula for $H(n)$, and $\chi_{D_0}(p)=\leg{-n}{p}=\leg np$. This proves \eqref{eq:kummer}.
+\end{proof}
+
+\begin{theorem}[Hurwitz identification]\label{thm:hurwitz}
+As $q$-series,
+\[
+  e_{13,4}\equiv N_{13}\bigl(7\Hu+2\,\Hu|U_4\bigr)\pmod{13},\qquad
+  e_{17,4}\equiv N_{17}\bigl(9\Hu+3\,\Hu|U_4\bigr)\pmod{17}.
+\]
+Consequently $e_{p,4}|T(Q^2)\equiv(1+Q)e_{p,4}$ for every odd prime $Q\ne p$, that is, $\alpha_{p,4}(Q)=1+Q$.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:kummer}, $\Hc_k$ is $p$-integral, and so is $\Hc_k|U_4$. The latter lies in $M_{k+1/2}(\G4)$
+(\cref{subsec:operators}) and has the same Hecke eigenvalues $1+Q^{2k-1}$, by \cref{lem:projhecke}.
+Iterating the theta operator $p-1$ times gives forms $\vth_p^{p-1}\Hc_k$ and $\vth_p^{p-1}(\Hc_k|U_4)$ of
+weight $k+\frac12+p^2-1$ with coefficients $n^{p-1}H(k,n)$ and $n^{p-1}H(k,4n)$ modulo $p$. With
+$(a_{13},b_{13})=(7,2)$ and $(a_{17},b_{17})=(9,3)$ put
+\[
+  \mathcal G_p=\frac{a_p}2\vth_p^{p-1}\Hc_k+\frac{b_p}2\vth_p^{p-1}(\Hc_k|U_4).
+\]
+By \eqref{eq:kummer}, $\mathcal G_p\equiv N_p(a_p\Hu+b_p\Hu|U_4)$, since $1-\leg np=2$ on the support of $N_p$ and
+the factor $n^{p-1}$ removes the indices divisible by $p$. The form $E_{p-1}^{p+1}e_{p,4}$ has the same weight as
+$\mathcal G_p$ and is congruent to $e_{p,4}$. After multiplication by $\Th$ the Sturm bound is
+$\lfloor6(k+p^2)/12\rfloor$, which is $133$ for $p=13$ and $225$ for $p=17$. The coefficients of
+$e_{p,4}$ and $N_p(a_p\Hu+b_p\Hu|U_4)$ agree up to this bound, so the congruence holds.
+
+For the eigenvalue, $\mathcal G_p$ is a $T(Q^2)$-eigenform with eigenvalue $1+Q^{2k-1}\equiv1+Q$ in weight
+$k+\frac12$. Indeed $D^{p-1}$ commutes coefficientwise with $T(Q^2)$ for $Q\ne p$, and the Hecke
+normalizations in weights $k+\frac12$ and $k+p^2-\frac12$ agree modulo $p$, since $p-1\mid p^2-1$ and the
+two values of $k$ have the same parity.
+\end{proof}
+
+\begin{remark}
+Quadratic congruences for Cohen--Eisenstein series of the type \eqref{eq:kummer} were obtained by
+Balog, Darmon and Ono \cite{BDO} and by Guerzhoy \cite{Guerzhoy}. The new point here is the
+identification with a component of the overpartition filter. Bringmann and Lovejoy \cite{BringmannLovejoy}
+related overpartition \emph{rank} differences to class numbers; the total overpartition function
+considered here is a different object. The component $e_{13,4}$ is not a multiple of $\Th^3$: its
+coefficient at $q^7$ is nonzero.
+\end{remark}

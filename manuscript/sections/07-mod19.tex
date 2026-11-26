@@ -1,0 +1,101 @@
+\section{Projected Hecke relations modulo 19 and 7}\label{sec:mod19}
+
+For $p\equiv3\pmod4$ we have $\eps_p=+1$ and $\varphi_p(X)=X^{m_p}+X$. By \eqref{eq:Bpcoef},
+$\coef nB_p\equiv2n\,a(n)$ if $\leg np=1$, and $\coef nB_p\equiv0$ otherwise. The generating function $A$
+is only weakly holomorphic, but by \cref{thm:lift} its filter $B_p$ is the reduction of a holomorphic form
+of weight $k_p+\frac12$ on $\G4$. The following criterion is therefore available.
+
+\begin{proposition}[Projected Hecke criterion]\label{prop:projcrit}
+Let $p\equiv3\pmod4$, $p\ge7$, let $Q\ne p$ be an odd prime, and let $\lambda\in\F_p$. Put
+$\mu=Q^2\lambda$. If
+\[
+  \coef n\bigl(B_p|T(Q^2)-\mu B_p\bigr)\equiv0\pmod p\qquad\text{for all } n\le16(p+1)^2,\ n\equiv3\pmod8,
+\]
+then for every $n\equiv3\pmod8$ with $\leg np=1$,
+\begin{equation}\label{eq:projrel}
+  a(Q^2n)\equiv\Bigl(\lambda-Q^{-2}\leg{-n}{Q}\Bigr)a(n)-Q^{-3}a\Bigl(\frac n{Q^2}\Bigr)\pmod p .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\widetilde B$ be a holomorphic lift of $B_p$ (\cref{thm:lift}). Then
+$\Pi_{8,3}(\widetilde B|T(Q^2)-\mu\widetilde B)$ is a $p$-integral form of weight $k_p+\frac12=p(p+2)/2$ on
+$\G{256}$ by \cref{lem:projection}. By \cref{lem:sturmhalf} its Sturm bound is
+$\lfloor\frac{384}{12}\cdot\frac{p(p+2)+1}{2}\rfloor=16(p+1)^2$. Hence the hypothesis gives
+$\Pi_{8,3}(B_p|T(Q^2)-\mu B_p)\equiv0$. For $n\equiv3\pmod8$ with $\leg np=1$ we have $\varphi_p(n)=2n\ne0$.
+Dividing the formula of \cref{lem:heckefilter} by $Q^2\varphi_p(n)$ gives \eqref{eq:projrel}.
+\end{proof}
+
+\begin{remark}
+The restriction to $n\equiv3\pmod8$ is essential. For the primes used below, the form
+$B_p|T(Q^2)-\mu B_p$ has many nonzero coefficients in every other class modulo $8$, so $B_p$ itself is
+not a $T(Q^2)$-eigenform.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:mod19}]
+Here $p=19$, $k_{19}=199$ and the bound is $6400$. For $(Q,\lambda)=(13,12)$ and $(17,14)$, so that
+$\mu=14$ and $18$, the coefficients in \cref{prop:projcrit} vanish at all $800$ indices
+$n\le6400$ with $n\equiv3\pmod8$; this is a nontrivial condition for the $379$ of them with
+$\leg n{19}=1$ (\cref{sec:computations}). Since $13^{-2}\equiv9$, $13^{-3}\equiv8$, $17^{-2}\equiv5$ and
+$17^{-3}\equiv7\pmod{19}$, and $\leg{-n}{Q}=\leg nQ$ for $Q\equiv1\pmod4$, \eqref{eq:projrel} becomes
+\eqref{eq:mod19a} and \eqref{eq:mod19b}. If $\leg m{17}=-1$, then $17\nmid m$ and
+$14-5\cdot(-1)\equiv0$, so $a(17^2m)\equiv0$.
+\end{proof}
+
+\begin{corollary}[Closed formulas modulo $19$]\label{cor:mod19towers}
+Let $m\equiv3\pmod8$ with $\leg m{19}=1$, let $Q\in\{13,17\}$ with $Q\nmid m$, and put $\chi_Q=\leg mQ$. Then
+for all $j\ge0$, in $\F_{19}$,
+\[
+  a(13^{2j}m)=\begin{cases}3^j\,a(m),&\chi_{13}=1,\\(3\cdot9^j-2\cdot3^j)\,a(m),&\chi_{13}=-1,\end{cases}
+\]
+\[
+  a(17^{2j}m)=\begin{cases}9^j\,a(m),&\chi_{17}=1,\\(13\cdot9^j+7\cdot5^j)\,a(m),&\chi_{17}=-1.\end{cases}
+\]
+For $\chi_{13}=-1$ the factor vanishes exactly when $j\equiv6\pmod{18}$. For $\chi_{17}=-1$ it vanishes
+exactly when $j\equiv1\pmod9$.
+\end{corollary}
+
+\begin{proof}
+For $j\ge1$ the middle term of \eqref{eq:projrel} vanishes, so $u_j=a(Q^{2j}m)$ satisfies
+$u_{j+1}=\lambda_Qu_j-Q^{-3}u_{j-1}$ with $u_1=(\lambda_Q-Q^{-2}\chi_Q)u_0$. The characteristic polynomials
+$X^2-12X+8=(X-3)(X-9)$ and $X^2-14X+7=(X-5)(X-9)$ split over $\F_{19}$, and solving gives the formulas.
+For $Q=13$ the factor is $3^j(3^{j+1}-2)$, which vanishes iff $3^j=7$, i.e.\ $j\equiv6\pmod{18}$, because
+$3$ has order $18$ and $3^6\equiv7$. For $Q=17$ it vanishes iff $(9/5)^j=-7/13=17$, and $9/5=17$
+has order $9$ in $\F_{19}^\times$.
+\end{proof}
+
+\subsection{Further relations modulo 7}
+For $p=7$ we have $k_7=31$, the form $B_7$ has weight $63/2$, and the bound in \cref{prop:projcrit} is
+$1024$.
+
+\begin{proposition}\label{prop:mod7hecke}
+For $Q$ and $\lambda_Q$ in the table below, and for every $n\equiv3\pmod8$ with $\leg n7=1$,
+\[
+  a(Q^2n)\equiv\Bigl(\lambda_Q-Q^{-2}\leg{-n}{Q}\Bigr)a(n)-Q^{-3}a\Bigl(\frac n{Q^2}\Bigr)\pmod7 .
+\]
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+$Q$ & 3 & 5 & 11 & 13 & 17 & 19 & 23 & 29 & 31\\\hline
+$\lambda_Q$ & 2 & 5 & 6 & 0 & 2 & 5 & 6 & 2 & 2\\
+$\mu_Q=Q^2\lambda_Q$ & 4 & 6 & 5 & 0 & 4 & 6 & 3 & 2 & 4
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+For each $Q$ the coefficients in \cref{prop:projcrit} vanish at all $n\le1024$ with $n\equiv3\pmod8$, of
+which $55$ have $\leg n7=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:mod7towers}
+Let $n\equiv3\pmod8$ with $\leg n7=1$. If $\leg n5=-1$, then $\op(100n)\equiv0\pmod7$. If
+$\leg n{19}=1$, then $\op(1444n)\equiv0\pmod7$. In either case, with $Q=5$ or $Q=19$ respectively,
+$\op(4Q^{2j}n)\equiv0\pmod7$ for all $j\equiv1\pmod6$.
+\end{corollary}
+
+\begin{proof}
+For $Q\in\{5,19\}$ we have $Q\equiv5\pmod7$, $\lambda_Q=5$, $Q^{-2}=2$ and $Q^{-3}=6$ in $\F_7$. The
+conditions give $\leg{-n}Q=-1$ (for $Q=19$ use $\leg{-1}{19}=-1$), so $u_1=0$ where $u_j=a(Q^{2j}n)$.
+Then $u_{j+1}=5u_j-6u_{j-1}$, whence $u_j=(3\cdot2^j-2\cdot3^j)u_0$. Since $3/2\equiv5$ has order $6$
+in $\F_7^\times$, the zeros are exactly $j\equiv1\pmod6$.
+\end{proof}

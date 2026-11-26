@@ -1,0 +1,49 @@
+\section{The computations}\label{sec:computations}
+
+All finite computations are reproduced by the programs in the directory \texttt{verification/}
+of the accompanying repository. They use only the $q$-expansions of $\Th$, $\Thm$, $F$, Eisenstein series and
+eta products, exact rational arithmetic, and arithmetic in $\F_p$.
+
+\paragraph{Overpartition numbers.}
+The C program \texttt{overpartition\_mod.c} computes $\op(n)\bmod\ell$ for $n\le N$ from the recurrence
+\[
+  \op(0)=1,\qquad \op(n)=-2\sum_{1\le r\le\sqrt n}(-1)^r\op(n-r^2)\quad(n\ge1),
+\]
+which is equivalent to $\Thm\cdot\sum\op(n)q^n=1$. It is cross-checked against the product
+$\prod(1+q^m)/(1-q^m)$. The tables used reach $N=3.94\cdot10^6$ ($\ell=7$), $7.4\cdot10^6$ ($\ell=19$),
+$3.4\cdot10^6$ ($\ell=13$), $5.6\cdot10^6$ ($\ell=17$) and $4\cdot10^6$ ($\ell=23$).
+
+\paragraph{Cohen and Hurwitz numbers.}
+$H(r,N)$ is computed from \eqref{eq:cohenH} with generalized Bernoulli numbers in exact rational
+arithmetic. $H(N)$ is computed by counting reduced binary quadratic forms. Neither uses the theta
+polynomials with which they are compared.
+
+\begin{table}[ht]
+\caption{Finite certificates and the programs that reproduce them.}\label{tab:certificates}
+\small
+\begin{tabular}{>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
+\toprule
+statement & finite check & program\\
+\midrule
+\cref{lem:serre}, \cref{lem:dissection}, \cref{thm:lift} for $p\le23$, \cref{ex:W5} & exact identities; recursion in $\F_p[Y,F]$; comparison with $\op$ & \texttt{check\_lift.py}\\
+\cref{thm:mod7} & $\Delta^*$, cusp table, $\nu$; $9432$ coefficients & \texttt{check\_mod7.py}\\
+\cref{prop:cohen17}, \cref{thm:mod17}, \cref{cor:tower17} & $\Pi_{8,3}K$ to $q^{256}$; towers & \texttt{check\_cohen.py}\\
+\cref{prop:plus23}, \cref{thm:mod23}, \cref{cor:tower23} & support to $q^{88}$; $\Pi_{8,5}$ to $q^{352}$; scalar primes & \texttt{check\_cohen.py}\\
+\cref{thm:mod19}, \cref{prop:mod7hecke} and corollaries & all $n\le6400$, resp.\ $1024$, $n\equiv3\ (8)$ & \texttt{check\_projected\_\allowbreak hecke.py}\\
+\cref{prop:cohen35}, \cref{thm:mod5eig}, \cref{thm:mod5}, \cref{prop:shared5} & $22$ coefficients; Hecke checks & \texttt{check\_mod5.py}\\
+\cref{prop:annih}, \cref{lem:constrained}, \cref{thm:allprime}, \cref{tab:eigen,tab:periods} & ranks, matrices, eigenvalues for $Q\le131$ & \texttt{check\_packets.py}\\
+\cref{thm:hurwitz} & $q^0,\dots,q^{133}$ resp.\ $q^{225}$ & \texttt{check\_packets.py}\\
+\cref{lem:cusplift}, \cref{thm:shimura,thm:sh13,thm:sh17} & Shimura sums to $q^{65}$, $q^{91}$ & \texttt{check\_packets.py}\\
+\cref{lem:kummer} (spot checks), \cref{prop:notwist,prop:ryan} & exact values and determinants & \texttt{check\_misc.py}, \texttt{check\_packets.py}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond the bounds required by the proofs, the programs also check the identities on much longer
+ranges. For example, \eqref{eq:mod17} is checked for all $m\le20000$, the Hecke recurrence
+\eqref{eq:mod17hecke} for all odd $Q<60$, and \cref{thm:mod5eig} for all odd $Q<100$. These additional
+checks are consistency tests and are not used in the proofs.
+
+\subsection*{Data availability}
+The programs, the overpartition tables they generate, and the logs of a complete run are available in
+the repository accompanying this paper. No other data were used.

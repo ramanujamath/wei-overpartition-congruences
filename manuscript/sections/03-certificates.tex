@@ -1,0 +1,113 @@
+\section{From finite computations to proofs}\label{sec:certificates}
+
+This section collects the lemmas that turn a finite comparison of coefficients into an identity of
+modular forms. Each finite comparison in the paper is an application of \ref{M:sturm} to a
+form whose modularity, weight, level and holomorphy are established beforehand.
+
+\begin{lemma}[Residue-class projections]\label{lem:projection}
+Let $N,L\in\{4,8\}$ and $f\in M_{k+1/2}(\G N,\chi)$. Then $\Pi_{L,r}f$ lies in
+$M_{k+1/2}(\G{NL^2},\chi)$, with the theta multiplier restricted to $\G{NL^2}$. If $f$ is
+$p$-integral for an odd prime $p$, then so is $\Pi_{L,r}f$.
+\end{lemma}
+
+\begin{proof}
+Fix $j$, put $\alpha=j/L$ and $T_\alpha=\left(\begin{smallmatrix}1&\alpha\\0&1\end{smallmatrix}\right)$, and let
+$\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\G{NL^2}$, $c=NL^2v$. Then
+\[
+  \gamma'=T_\alpha\gamma T_{-\alpha}=\begin{pmatrix}a+NLjv& b+\frac{j(d-a)}{L}-Nj^2v\\ NL^2v& d-NLjv\end{pmatrix}.
+\]
+Since every odd unit is its own inverse modulo $4$ and modulo $8$, $ad\equiv1\pmod L$ forces
+$d\equiv a\pmod L$, so $\gamma'\in\G N$. Moreover $\gamma'(\tau+\alpha)=\gamma\tau+\alpha$ and
+$c(\tau+\alpha)+(d-c\alpha)=c\tau+d$. Hence the automorphy factors agree, including the branch of the
+square root, and only the multipliers have to be compared. Put $d'=d-NLjv$ and $v'=(N/4)v$, so that
+$c=(2L)^2v'$ and $d'-d=-4Ljv'$. Because $(2L)^2$ is a square, $\leg cd=\leg{v'}d$ and
+$\leg{c}{d'}=\leg{v'}{d'}$. If $v'\ne0$, the character $d\mapsto\leg{v'}{d}$ on odd integers prime to
+$v'$ has conductor dividing $4|v'|$, and $d'\equiv d\pmod{4|v'|}$, so the two symbols agree. Also
+$d'\equiv d\pmod 4$ gives $\eps_{d'}=\eps_d$, and $d'\equiv d\pmod N$ gives $\chi(d')=\chi(d)$. (If
+$v'=0$ then $\gamma'=\gamma$.) Thus $f(\tau+\alpha)$ transforms under $\G{NL^2}$ exactly like $f$, and so
+does the average \eqref{eq:proj}. Translations preserve holomorphy at every cusp.
+Orthogonality of the characters of $\Z/L\Z$ shows that $\Pi_{L,r}f$ has the coefficients
+$c(n)\mathbf 1_{n\equiv r}$, which are $p$-integral whenever those of $f$ are.
+\end{proof}
+
+\begin{lemma}[Sturm bound in half-integral weight]\label{lem:sturmhalf}
+Let $4\mid M$ and $f\in M_{k+1/2}(\G M,\chi)$. Then $f\Th$ lies in
+$M_{k+1}(\G M,\chi\chi_{-4}^{k+1})$. Consequently, if $f$ is $p$-integral with $p$ odd and
+\[
+  \coef nf\equiv0\pmod p\quad\text{for all}\quad n\le B(M,k+\tfrac12),\qquad
+  B(M,k+\tfrac12):=\Bigl\lfloor\frac{(k+1)[\SL:\G M]}{12}\Bigr\rfloor,
+\]
+then $f\equiv0\pmod p$. The same holds over $\Q$ without reduction.
+\end{lemma}
+
+\begin{proof}
+$\Th^2$ has weight $1$ and character $\chi_{-4}$ on $\G4$, so the $2k+2$ theta multipliers of
+$f\Th$ combine to $\chi_{-4}^{k+1}$. Since $\Th\in1+q\Z[[q]]$, multiplication by $\Th$ preserves the
+index of the first coefficient that is nonzero modulo $p$. Now apply \ref{M:sturm}.
+\end{proof}
+
+\begin{lemma}[Projections and Hecke operators]\label{lem:projhecke}
+Let $f$ have weight $k+\frac12$ and let $Q$ be an odd prime at which $T(Q^2)$ is defined. For
+$L\in\{4,8\}$ and every residue $r$, $\Pi_{L,r}(f|T(Q^2))=(\Pi_{L,r}f)|T(Q^2)$, the right side computed
+with formula~\eqref{eq:hecke}. The same holds coefficientwise for $U(4)$ in place of $\Pi_{L,r}$.
+\end{lemma}
+
+\begin{proof}
+The coefficient \eqref{eq:hecke} at $n$ involves only the indices $Q^2n$, $n$ and $n/Q^2$. Since
+$Q^2\equiv1\pmod8$, all of them that are integers lie in the same class modulo $L$. For $U(4)$
+see \cref{subsec:operators}.
+\end{proof}
+
+\begin{lemma}[Recurrences with periodic zeros]\label{lem:recurrence}
+Let $\ell$ be prime, $a,b\in\F_\ell$, and let $(u_j)_{j\ge0}$ satisfy $u_{j+1}=au_j-bu_{j-1}$ for $j\ge1$.
+If the matrix $M=\left(\begin{smallmatrix}a&-b\\1&0\end{smallmatrix}\right)$ satisfies $M^\delta=1$ and
+$u_r=0$, then $u_j=0$ for every $j\ge r$ with $j\equiv r\pmod\delta$.
+\end{lemma}
+
+\begin{proof}
+$(u_{j+1},u_j)^{\mathsf T}=M^j(u_1,u_0)^{\mathsf T}$ for $j\ge0$, so $u_{j+\delta}=u_j$.
+\end{proof}
+
+\begin{lemma}[Reduction of a Shimura lift]\label{lem:shimuralift}
+Let $p$ be odd and let $f_1,f_2\in S_{k+1/2}(\G4)$ be $p$-integral with $f_1\equiv f_2\pmod p$. Then
+$\Sh_t(f_1)\equiv\Sh_t(f_2)\pmod p$ for every squarefree $t$, and likewise for $\Sh_t^+$ on the plus
+space.
+\end{lemma}
+
+\begin{proof}
+Each coefficient of $\Sh_t(f_1)-\Sh_t(f_2)$ is a $\Z$-linear combination of the differences
+$c_1(m)-c_2(m)$ by \eqref{eq:shimura}.
+\end{proof}
+
+\begin{remark}[Hecke primes equal to the modulus]\label{rem:Qisp}
+When a congruence is deduced from an identity of characteristic-zero modular forms, such as an
+identity between Cohen's series and theta polynomials, formula~\eqref{eq:hecke} may be applied in
+characteristic zero and reduced afterwards. In that case $Q=p$ is allowed. When the Hecke operator
+is applied to a form defined only modulo $p$, as for $B_p$, we always assume $Q\ne p$.
+\end{remark}
+
+\begin{table}[ht]
+\caption{The integral-weight Sturm bounds used in the proofs. In each case the half-integral-weight
+form is first multiplied by $\Th$ (\cref{lem:sturmhalf}); level $256$ arises from \cref{lem:projection}
+with $N=4$, $L=8$, and level $64$ from $L=4$.}\label{tab:sturm}
+\begin{tabular}{lcccc}
+\toprule
+application & level & weight after $\Th$ & index & bound\\
+\midrule
+Cohen identity modulo $17$ (\cref{prop:cohen17}) & $4$ & $8$ & $6$ & $4$\\
+projection modulo $17$ & $256$ & $8$ & $384$ & $256$\\
+plus-space support of $\mathcal U,\mathcal S$ & $64$ & $11$ & $96$ & $88$\\
+Cohen identity modulo $23$ & $4$ & $11$ & $6$ & $5$\\
+projection modulo $23$ & $256$ & $11$ & $384$ & $352$\\
+projected Hecke relations modulo $7$ & $256$ & $32$ & $384$ & $1024$\\
+projected Hecke relations modulo $19$ & $256$ & $200$ & $384$ & $6400$\\
+Cohen identity in weight $35/2$ & $4$ & $18$ & $6$ & $9$\\
+$E_4^6B_5\equiv4\Pk_5(\Hc_{17})$ & $4$ & $42$ & $6$ & $21$\\
+Hecke matrices, $p=13$ / $p=17$ & $4$ & $98$ / $162$ & $6$ & $49$ / $81$\\
+Hurwitz identification, $p=13$ / $p=17$ & $4$ & $266$ / $450$ & $6$ & $133$ / $225$\\
+$\Sh_2$ images, $p=13$ & $2$ & $194$ & $3$ & $48$\\
+$\Sh_5$ images, $p=17$ & $2$ & $322$ & $3$ & $80$\\
+$f_{17,5}$ in weight $34$ & $2$ & $34$ & $3$ & $8$\\
+\bottomrule
+\end{tabular}
+\end{table}

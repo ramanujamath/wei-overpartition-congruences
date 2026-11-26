@@ -1,0 +1,78 @@
+\section{Three progressions modulo 7}\label{sec:mod7}
+
+We prove \cref{thm:mod7} with the criterion of Radu and Sellers \cite[Lemma~2.4]{RaduSellers},
+which goes back to Radu's algorithm. We recall the setting briefly. For integers $M,N,m\ge1$, an
+exponent vector $r=(r_\delta)_{\delta\mid M}$ and $0\le t<m$, put
+\[
+  \kappa=\gcd(m^2-1,24),\qquad
+  P_{m,r}(t)=\Bigl\{\,ts+\tfrac{s-1}{24}\textstyle\sum_{\delta\mid M}\delta r_\delta\bmod m\ :\ s\in(\Z/24m\Z)^{\times2}\Bigr\}.
+\]
+Let $\Delta^*$ be the set of tuples $(m,M,N,r,t)$ satisfying the six conditions recalled in
+\cref{tab:deltastar}. For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL$ and an auxiliary exponent
+vector $r'=(r'_\delta)_{\delta\mid N}$ put
+\[
+  p_{m,r}(\gamma)=\min_{0\le\lambda<m}\frac1{24}\sum_{\delta\mid M}r_\delta\frac{\gcd(\delta(a+\kappa\lambda c),mc)^2}{\delta m},\qquad
+  p^*_{r'}(\gamma)=\frac1{24}\sum_{\delta\mid N}r'_\delta\frac{\gcd(\delta,c)^2}{\delta}.
+\]
+\emph{Criterion.} Let $\sum_n\alpha(n)q^n=\prod_{\delta\mid M}(q^\delta;q^\delta)_\infty^{r_\delta}$. Suppose
+$(m,M,N,r,t)\in\Delta^*$, that $\{\gamma_i\}$ represents the double cosets $\G N\backslash\SL/\Gamma_\infty$,
+and that $p_{m,r}(\gamma_i)+p^*_{r'}(\gamma_i)\ge0$ for all~$i$. Put
+\[
+  \nu=\frac1{24}\Bigl(\Bigl(\sum_{\delta\mid M}r_\delta+\sum_{\delta\mid N}r'_\delta\Bigr)[\SL:\G N]-\sum_{\delta\mid N}\delta r'_\delta\Bigr)
+  -\frac1{24m}\sum_{\delta\mid M}\delta r_\delta-\frac{t_{\min}}{m},
+\]
+with $t_{\min}=\min P_{m,r}(t)$. If $\alpha(mn+t')\equiv0\pmod u$ for all $t'\in P_{m,r}(t)$ and all
+$0\le n\le\lfloor\nu\rfloor$, then $\alpha(mn+t')\equiv0\pmod u$ for all $t'\in P_{m,r}(t)$ and all $n\ge0$.
+
+\begin{proof}[Proof of \cref{thm:mod7}]
+The overpartition generating function is $\prod(q^2;q^2)_\infty/(q;q)_\infty^2$, so $M=2$ and
+$r=(r_1,r_2)=(-2,1)$. Take
+\[
+  (m,N,t)=(896,56,176),\qquad r'_1=1830,\ r'_2=-915,\ r'_7=-256,\ r'_{14}=128,
+\]
+and $r'_\delta=0$ for the other $\delta\mid56$. Then $\kappa=3$ and $\sum\delta r_\delta=0$, and the square
+classes give $P_{896,r}(176)=\{176,688,816\}$. The six conditions of $\Delta^*$ hold
+(\cref{tab:deltastar}). For every $c\mid56$ we have $\gcd(c,56/c)\in\{1,2\}$, so $\varphi(\gcd(c,56/c))=1$
+and the eight matrices $\gamma_c=\left(\begin{smallmatrix}1&0\\c&1\end{smallmatrix}\right)$, $c\mid56$, represent the cusps of
+$\G{56}$ \cite[\S3.8]{DiamondShurman}. \Cref{tab:cusps} lists $p_{m,r}(\gamma_c)$ and $p^*_{r'}(\gamma_c)$;
+every sum is nonnegative. With $[\SL:\G{56}]=96$, $\sum r_\delta=-1$, $\sum r'_\delta=787$ and
+$\sum\delta r'_\delta=\sum\delta r_\delta=0$,
+\[
+  \nu=\frac{786\cdot96}{24}-\frac{176}{896}=3143+\frac{45}{56}.
+\]
+It remains to check $\op(896n+t')\equiv0\pmod7$ for $0\le n\le3143$ and $t'\in\{176,688,816\}$. These
+are $9432$ coefficients, the largest of index $2\,816\,944$. All of them vanish modulo~$7$
+(\cref{sec:computations}). The criterion proves the theorem. Finally $896n+t'=16(56n+t'/16)$ with
+$t'/16\in\{11,43,51\}$, and these three classes modulo $56$ are exactly the $m\equiv3\pmod8$ with
+$\leg m7=1$; this gives the equivalent form.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The conditions defining $\Delta^*$ for $(m,M,N,r,t)=(896,2,56,(-2,1),176)$; here
+$\prod_\delta\delta^{|r_\delta|}=2^s j$ with $j$ odd.}\label{tab:deltastar}
+\begin{tabular}{lll}
+\toprule
+condition & value & holds\\
+\midrule
+every prime $\ell\mid m$ divides $N$ & $m=2^7\cdot7$, $N=2^3\cdot7$ & yes\\
+$\delta\mid mN$ whenever $r_\delta\ne0$ & $\delta\in\{1,2\}$ & yes\\
+$\kappa N\sum_{\delta\mid M}r_\delta\,mN/\delta\equiv0\pmod{24}$ & $-12\,644\,352$ & yes\\
+$\kappa N\sum_{\delta\mid M}r_\delta\equiv0\pmod 8$ & $-168$ & yes\\
+$\dfrac{24m}{\gcd(\kappa(-24t-\sum\delta r_\delta),24m)}\ \Big|\ N$ & $56\mid56$ & yes\\
+$2\mid m\Rightarrow$ ($4\mid\kappa N$ and $8\mid Ns$) or ($2\mid s$ and $8\mid N(1-j)$) & $s=j=1$; $4\mid168$, $8\mid56$ & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Cusp inequalities for the modulo-$7$ certificate.}\label{tab:cusps}
+\begin{tabular}{rccc}
+\toprule
+$c$ & $p_{m,r}(\gamma_c)$ & $p^*_{r'}(\gamma_c)$ & sum\\
+\midrule
+$1$ & $-56$ & $6277/112$ & $5/112$\\
+$7$ & $-8/7$ & $19/16$ & $5/112$\\
+$2,4,8,14,28,56$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}

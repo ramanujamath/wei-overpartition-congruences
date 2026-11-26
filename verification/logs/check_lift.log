@@ -1,0 +1,57 @@
+== polynomial lift (Sections 2 and 4) ==
+  [ok]   T = Y - 16F equals Theta(-q)^4 (through q^200)
+  [ok]   F = eta(4t)^8/eta(2t)^4 = sum_{n odd} sigma_1(n) q^n
+  [ok]   Theta^4 = eta(2t)^20 / (eta(t)^8 eta(4t)^8)
+  [ok]   T = eta(t)^8 / eta(2t)^4
+  [ok]   E4 = Y^2 + 224 Y F + 256 F^2
+  [ok]   E6 = Y^3 - 528 Y^2 F - 8448 Y F^2 + 4096 F^3
+  [ok]   delta_2 Y = (-Y^2 + 80 Y F)/6
+  [ok]   delta_2 F = (5 Y F - 16 F^2)/6
+  [ok]   D Theta - (E2/24) Theta = Theta (-Y + 80 F)/24
+  [ok]   D J = 16 F J for J = Y/T
+  [ok]   sum pbar(4n) q^n = Theta^3 / Theta(-q)^4 (through q^200)
+  [ok]   Theta(-q) * sum pbar(n) q^n = 1
+  [ok]   p=5: V_p is homogeneous of degree m^2 = 9
+  [ok]   p=5: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=5: exact division V_p = (Y-16F) W_p, deg W_p = 8
+  [ok]   p=5: Theta^3 W_p = sum (n^3 - n) pbar(4n) q^n mod 5 through q^254
+  [ok]   p=5: Lemma 4.6: coefficients vanish unless (n/5) = -1 (and p does not divide n)
+  [ok]   p=5: W_5 = Y^5F^3 + 4Y^4F^4 + 4Y^3F^5 + 2YF^7 + 4F^8 (computed {(5, 3): 1, (4, 4): 4, (3, 5): 4, (1, 7): 2, (0, 8): 4})
+  [info] p=5: weight of Theta^3 W_p = 35/2 = p(p+2)/2 = 35/2
+  [ok]   p=7: V_p is homogeneous of degree m^2 = 16
+  [ok]   p=7: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=7: exact division V_p = (Y-16F) W_p, deg W_p = 15
+  [ok]   p=7: Theta^3 W_p = sum (n^4 + n) pbar(4n) q^n mod 7 through q^296
+  [ok]   p=7: Lemma 4.6: coefficients vanish unless (n/7) = +1 (and p does not divide n)
+  [info] p=7: weight of Theta^3 W_p = 63/2 = p(p+2)/2 = 63/2
+  [ok]   p=11: V_p is homogeneous of degree m^2 = 36
+  [ok]   p=11: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=11: exact division V_p = (Y-16F) W_p, deg W_p = 35
+  [ok]   p=11: Theta^3 W_p = sum (n^6 + n) pbar(4n) q^n mod 11 through q^416
+  [ok]   p=11: Lemma 4.6: coefficients vanish unless (n/11) = +1 (and p does not divide n)
+  [info] p=11: weight of Theta^3 W_p = 143/2 = p(p+2)/2 = 143/2
+  [ok]   p=13: V_p is homogeneous of degree m^2 = 49
+  [ok]   p=13: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=13: exact division V_p = (Y-16F) W_p, deg W_p = 48
+  [ok]   p=13: Theta^3 W_p = sum (n^7 - n) pbar(4n) q^n mod 13 through q^494
+  [ok]   p=13: Lemma 4.6: coefficients vanish unless (n/13) = -1 (and p does not divide n)
+  [info] p=13: weight of Theta^3 W_p = 195/2 = p(p+2)/2 = 195/2
+  [ok]   p=17: V_p is homogeneous of degree m^2 = 81
+  [ok]   p=17: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=17: exact division V_p = (Y-16F) W_p, deg W_p = 80
+  [ok]   p=17: Theta^3 W_p = sum (n^9 - n) pbar(4n) q^n mod 17 through q^686
+  [ok]   p=17: Lemma 4.6: coefficients vanish unless (n/17) = -1 (and p does not divide n)
+  [info] p=17: weight of Theta^3 W_p = 323/2 = p(p+2)/2 = 323/2
+  [ok]   p=19: V_p is homogeneous of degree m^2 = 100
+  [ok]   p=19: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=19: exact division V_p = (Y-16F) W_p, deg W_p = 99
+  [ok]   p=19: Theta^3 W_p = sum (n^10 + n) pbar(4n) q^n mod 19 through q^800
+  [ok]   p=19: Lemma 4.6: coefficients vanish unless (n/19) = +1 (and p does not divide n)
+  [info] p=19: weight of Theta^3 W_p = 399/2 = p(p+2)/2 = 399/2
+  [ok]   p=23: V_p is homogeneous of degree m^2 = 144
+  [ok]   p=23: V_p(16,1) = 0 in F_p, so (Y - 16F) | V_p
+  [ok]   p=23: exact division V_p = (Y-16F) W_p, deg W_p = 143
+  [ok]   p=23: Theta^3 W_p = sum (n^12 + n) pbar(4n) q^n mod 23 through q^1064
+  [ok]   p=23: Lemma 4.6: coefficients vanish unless (n/23) = +1 (and p does not divide n)
+  [info] p=23: weight of Theta^3 W_p = 575/2 = p(p+2)/2 = 575/2
+-- polynomial lift (Sections 2 and 4): 48 passed, 0 failed

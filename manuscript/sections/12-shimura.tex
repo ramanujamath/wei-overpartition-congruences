@@ -1,0 +1,132 @@
+\section{Shimura images of the packets}\label{sec:shimura}
+
+We keep $p\in\{13,17\}$, $(d,k)=(d_p,k_p)$, and put $t_{13}=2$, $t_{17}=5$. Since $\leg{2}{13}=\leg{5}{17}=-1$,
+\cref{lem:support} does not kill the Shimura sums of index $t_p$.
+
+\begin{lemma}[Cusp forms representing the components]\label{lem:cusplift}
+On $\G4$, with cusps $\infty,0,\frac12$, the orders of $Y,Z,F,\Th^3$ in the local parameters are
+\[
+  Y:(0,0,1),\qquad Z:(0,1,0),\qquad F:(1,0,0),\qquad \Th^3:(0,0,\tfrac34).
+\]
+Each $e_{p,\lambda}$ can be written as $\Th^3F^2Z\,H_\lambda(Y,F)$ with $H_\lambda\in\F_p[Y,F]$ homogeneous. If
+$\widetilde H_\lambda$ is any lift to $\Zp[Y,F]$, then $\tilde e_{p,\lambda}=\Th^3F^2Z\widetilde H_\lambda\in S_{k+1/2}(\G4)$
+is a $p$-integral cusp form reducing to $e_{p,\lambda}$.
+\end{lemma}
+
+\begin{proof}
+For an eta quotient $\prod_{\delta\mid4}\eta(\delta\tau)^{r_\delta}$ the order at the cusp $1/c$, $c\mid4$, is
+\[
+  \frac{4}{24\gcd(c^2,4)}\sum_{\delta\mid4}r_\delta\frac{\gcd(c,\delta)^2}{\delta}.
+\] The cusps $\infty,0,\frac12$ correspond to
+$c=4,1,2$, and \eqref{eq:YFZ} gives the table. Write $e_{p,\lambda}=\Th^3Y^dP_\lambda(F/Y)$ with
+$P_\lambda\in\F_p[x]$. For all seven components the coordinates satisfy $P_\lambda(0)=P_\lambda'(0)=0$ and
+$P_\lambda(\frac1{16})=0$. Hence $x^2(1-16x)\mid P_\lambda$, which is the asserted factorization. Polynomials
+in $Y,F$ are holomorphic at every cusp, and the factor $\Th^3F^2Z$ has positive order at all three cusps.
+\end{proof}
+
+By \cref{lem:shimuralift} the reduction of $\Sh_{t_p}(\tilde e_{p,\lambda})$ does not depend on the lift. We put
+\[
+  \Psi_{p,\lambda}=\Sh_{t_p}(\tilde e_{p,\lambda})\bmod p,\qquad
+  \coef n\Psi_{p,\lambda}=\sum_{d\mid n}\psi(d)\,d^{k-1}\coef{t_pn^2/d^2}e_{p,\lambda},
+\]
+with $\psi=\chi_{-8}$ for $p=13$ and $\psi=\chi_{-20}$ for $p=17$ (\cref{subsec:shimura}).
+
+\begin{theorem}[Faithful Shimura images]\label{thm:shimura}
+For $p\in\{13,17\}$ and $\lambda\in\Lambda_p$, $\Psi_{p,\lambda}$ is the reduction of a cusp form in $S_{2k}(\G2)$, and
+\[
+  \begin{array}{c|ccc}
+   \lambda & 1&2&4\\\hline \coef1\Psi_{13,\lambda}&8&6&2
+  \end{array}\qquad
+  \begin{array}{c|cccc}
+   \lambda & 0&3&4&5\\\hline \coef1\Psi_{17,\lambda}&15&15&6&10
+  \end{array}
+\]
+For every odd prime $Q\ne p$,
+\begin{equation}\label{eq:shimeig}
+  \Psi_{p,\lambda}|T(Q)\equiv\alpha_{p,\lambda}(Q)\Psi_{p,\lambda},\qquad
+  \alpha_{p,\lambda}(Q)=\frac{\coef Q\Psi_{p,\lambda}}{\coef1\Psi_{p,\lambda}}\ \text{in }\F_p .
+\end{equation}
+The map $\Sh_{t_p}:\Vp_p\to S_{2k}(\G2)\otimes\F_p$ is injective and intertwines $T(Q^2)$ with $T(Q)$.
+\end{theorem}
+
+\begin{proof}
+The target follows from \cref{lem:cusplift} and \cref{subsec:shimura}. By \eqref{eq:shimura},
+$\coef1\Psi_{p,\lambda}=\coef{t_p}e_{p,\lambda}$, which is the listed nonzero residue. Shimura's Hecke
+equivariance, with Purkait's normalization at $Q=5\mid t_{17}$, together with \cref{thm:allprime}, gives the
+eigenrelation. Comparing coefficients of $q^1$ gives the formula for $\alpha_{p,\lambda}(Q)$. The images are
+nonzero $T(3)$-eigenvectors with the distinct eigenvalues $\lambda\in\Lambda_p$, hence linearly independent.
+\end{proof}
+
+\subsection{Explicit models in characteristic 13}
+With $A_2$, $\Delta_2$ as in \eqref{eq:level2} and $V=E_4$, define level-two forms over $\Z$:
+\begin{align*}
+  f_{13,1}&=8\,\Delta_2A_2^3,\\
+  f_{13,2}&=9A_2^{11}V+2A_2^9V^2+9A_2^7V^3+A_2^5V^4+2A_2^3V^5+8A_2V^6,\\
+  f_{13,4}&=3A_2^7+2A_2^5V+7A_2^3V^2+12A_2V^3 .
+\end{align*}
+These have weights $14$, $26$ and $14$.
+
+\begin{theorem}\label{thm:sh13}
+Modulo $13$, $\Psi_{13,\lambda}\equiv D^{12}f_{13,\lambda}$ for $\lambda\in\{1,2,4\}$. Consequently, for every odd prime $Q\ne13$,
+\[
+  \alpha_{13,1}(Q)\equiv\coef Q(\Delta_2A_2^3),\qquad \alpha_{13,2}(Q)\equiv6^{-1}\coef Qf_{13,2},\qquad
+  \alpha_{13,4}(Q)\equiv2^{-1}\coef Qf_{13,4}\pmod{13}.
+\]
+Moreover $f_{13,1}$ is a Hecke eigenform modulo $13$ for all primes $Q\ne2,13$.
+\end{theorem}
+
+\begin{proof}
+The theta operator modulo $13$ raises weight by $14$, so $D^{12}f_{13,\lambda}$ is a form modulo $13$ of weight
+$w+168$ on $\G2$. For $\lambda=2$ this is $194$. For $\lambda=1,4$ it is $182$, and we multiply by
+$E_{12}\equiv1$ to reach weight $194$. Both sides of each congruence are therefore forms of weight $194$
+on $\G2$, with Sturm bound $48$. They agree through $q^{48}$, in fact through $q^{65}$, so they are equal.
+For $Q\ne13$, $\coef Q D^{12}f=Q^{12}\coef Qf\equiv\coef Qf$. Now \eqref{eq:shimeig} and the first coefficients
+$8,6,2$ give the formulas. Finally, $\Mk{14}2\otimes\F_{13}$ is $4$-dimensional and
+$\rk(T(3)-1)=3$ on it, while $f_{13,1}|T(3)=f_{13,1}$ (Sturm bound $3$). The Hecke operators at primes
+$Q\ne2,13$ commute with $T(3)$ and therefore preserve this eigenline.
+\end{proof}
+
+\begin{corollary}\label{cor:sh13rec}
+Write $C(n)=\coef n\Psi_{13,1}$ and $a_2(Q)=\coef Q(\Delta_2A_2^3)$. For every odd prime $Q\ne13$ and $n\ge1$,
+\[
+  C(Qn)\equiv a_2(Q)C(n)-Q\,C(n/Q)\pmod{13},
+\]
+and $a_2(3)\equiv1$, $a_2(5)\equiv10$, $a_2(7)\equiv12$.
+\end{corollary}
+
+\subsection{A weight-34 model in characteristic 17}
+Define the level-two form
+\begin{equation}\label{eq:f175}
+  f_{17,5}=2A_2^{17}+13A_2^{13}E_4^2+16A_2^{11}E_4^3+A_2^9E_4^4+8A_2^7E_4^5+6A_2^5E_4^6+5A_2^3E_4^7
+\end{equation}
+of weight $34$.
+
+\begin{theorem}\label{thm:sh17}
+Modulo $17$, $\Psi_{17,5}\equiv f_{17,5}$, and this form has filtration exactly $34$ on $\G2$. For every odd prime
+$Q\ne17$, including $Q=5$,
+\[
+  \alpha_{17,5}(Q)\equiv10^{-1}\coef Qf_{17,5}\pmod{17},\qquad
+  b(Qn)\equiv\alpha_{17,5}(Q)b(n)-Q\,b(n/Q),
+\]
+where $f_{17,5}=\sum b(n)q^n$.
+\end{theorem}
+
+\begin{proof}
+Since $E_{16}\equiv1\pmod{17}$, $E_{16}^{18}f_{17,5}$ is a form of weight $322$ congruent to $f_{17,5}$. It
+agrees with $\Psi_{17,5}$ through $q^{80}$, the Sturm bound, and in fact through $q^{91}$; at $q^{81}$ both
+coefficients are $10$. In $\Mk{34}2\otimes\F_{17}$, of dimension $9$, the $5$-eigenspace of $T(3)$ is
+one-dimensional and contains $f_{17,5}$ (Sturm bound $8$). It is therefore preserved by every $T(Q)$,
+and since $\coef1f_{17,5}=10$, \eqref{eq:shimeig} gives the eigenvalue formula. The recurrence uses
+$Q^{33}\equiv Q\pmod{17}$.
+
+If the filtration were smaller than $34$, it would be congruent to $34$ modulo $16$ by \ref{M:filt}, hence equal
+to $2$ or $18$. Weight $2$ is impossible: $\Mk22=\C A_2$, and $A_2$ has constant term $1$ while $f_{17,5}$
+has constant term $0$ and $q$-coefficient $10$. The unique form in $\Mk{18}2\otimes\F_{17}$ with the same
+coefficients at $q^0,\dots,q^4$ has coefficient $3$ at $q^5$, whereas $\coef5f_{17,5}=15$.
+\end{proof}
+
+\begin{remark}
+For $\lambda\in\{0,3,4\}$ modulo $17$ we do not claim a model of low weight; \eqref{eq:shimeig} still
+determines all eigenvalues from the weight-$322$ forms $\Psi_{17,\lambda}$. For $\lambda=4$ the eigenvalue
+$1+Q$ is given by \cref{thm:hurwitz}.
+\end{remark}

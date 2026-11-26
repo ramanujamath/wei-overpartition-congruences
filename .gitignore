@@ -1,0 +1,12 @@
+# generated data (rebuild with `make -C verification data`)
+verification/data/*.bin
+verification/src/overpartition_mod
+__pycache__/
+# LaTeX build products
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+verification/data/gen.log

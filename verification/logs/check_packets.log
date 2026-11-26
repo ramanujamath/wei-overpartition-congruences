@@ -1,0 +1,105 @@
+== Hecke packets in characteristics 13 and 17 ==
+  [info] ---------------- p = 13: d = 48, k = 97, weight 97+1/2
+  [ok]   G_j = q^j + O(q^(j+1)), 0 <= j <= 48
+  [ok]   B_13 lies in span(G_j) (coefficient d+1 = 49 matches: Sturm)
+  [ok]   B_13 = sum c_j G_j through q^8460 (beyond Sturm bound)
+  [ok]   matrix of T(9) on span(G_j): every column Sturm-checked at q^(d+1)
+  [ok]   matrix of T(25) on span(G_j): Sturm-checked
+  [ok]   minimal polynomial of B_13 under T(9) has degree 3, simple roots [1, 2, 4]
+  [ok]   minimal polynomial of B_13 under T(25) has degree 3, simple roots [6, 9, 10]
+  [ok]   e_(13,1) is a nonzero T(9)-eigenvector with eigenvalue 1
+  [ok]   e_(13,2) is a nonzero T(9)-eigenvector with eigenvalue 2
+  [ok]   e_(13,4) is a nonzero T(9)-eigenvector with eigenvalue 4
+  [ok]   B_13 = sum_lambda e_(13,lambda)
+  [ok]   every component is supported on (n/13) = -1 (through q^8460)
+  [ok]   each component: coordinates c_0 = c_1 = 0 and sum c_j 16^-j = 0, i.e. factor Theta^3 F^2 (Y-16F)
+  [ok]   matrix of U(4) on span(G_j): Sturm-checked
+  [ok]   W_4 (Theta -> Theta, F -> Y/16 - F) is an involution on span(G_j)
+  [ok]   T(9) commutes with U(4) and with W_4 on the full space
+  [ok]   T(25) commutes with U(4) and with W_4 on the full space
+  [ok]   lambda=1: support-constrained T(9)-eigenspace has rank 48/49, dimension 1, spanned by e
+  [ok]   lambda=2: rank 47/49, dim 2 = span(e, U4 e); W4 preserves it; U4 = [[0, 11], [1, 4]], W4 = [[4, 7], [9, 9]] in basis (e, U4 e); [U4,W4] != 0
+  [ok]   lambda=4: rank 47/49, dim 2 = span(e, U4 e); W4 preserves it; U4 = [[0, 11], [1, 3]], W4 = [[8, 1], [2, 5]] in basis (e, U4 e); [U4,W4] != 0
+  [ok]   for every odd prime Q <= 131, Q != 13: T(Q^2) B_13 = sum alpha(Q) e_lambda (Sturm-checked)
+  [ok]   B_13 | T(13^2) = 0 mod 13
+  [ok]   alpha(131) = [5, 5, 2]
+  [ok]   Eisenstein component: alpha_(p,4)(Q) = 1 + Q for all tested Q
+  [ok]   alpha(3) = (lambda) for each component
+  [ok]   period table L_(p,Q) reproduced for all 30 primes Q (shortest: 4)
+  [ok]   every period divides p(p^2-1) = 2184
+  [ok]   T(9)-periodicity along powers of 3: period 42 mod 13
+  [ok]   square-index recurrences c(Q^2 t) = (alpha - (-t/Q)) c(t), c(Q^(2j+2)t) = alpha c(Q^(2j)t) - Q c(Q^(2j-2)t) on the series
+  [ok]   mixed-prime first step: c(3^2 5^2 n) = (alpha3 - (-n/3))(alpha5 - (-n/5)) c(n)
+  [ok]   e_(13,4) = N_13(7 H + 2 H|U4) mod 13 through q^600 (Sturm bound 133)
+  [ok]   e_(13,4) has a nonzero q^7 coefficient (so it is not a multiple of Theta^3)
+  [ok]   [q] Sh_2(e_(p,lambda)) = [q^2] e = [8, 6, 2] (all units)
+  [ok]   first Shimura coefficient equals [q^t] e
+  [ok]   alpha_(p,lambda)(Q) = [q^Q]h / [q]h for every odd Q <= 65, Q != p (Shimura--Hecke compatibility)
+  [ok]   h_(p,lambda) | T(Q) = alpha(Q) h for Q = 3, 5, 7 on the computed range
+  [ok]   Sh_2(e_(13,1)) = D^12 G_1 mod 13 through q^65 (Sturm bound 48)
+  [ok]   Sh_2(e_(13,2)) = D^12 G_2 mod 13 through q^65 (Sturm bound 48)
+  [ok]   Sh_2(e_(13,4)) = D^12 G_4 mod 13 through q^65 (Sturm bound 48)
+  [ok]   M_14(Gamma0(2)) mod 13: rank(T(3) - 1) = 3 (one-dimensional eigenline)
+  [ok]   G_1 | T(3) = G_1 mod 13
+  [ok]   a_2(3), a_2(5), a_2(7) = 1, 10, 12 mod 13
+  [ok]   alpha_(13,1)(Q) = [q^Q](Delta_2 A_2^3) for all Q <= 131
+  [ok]   alpha_(13,2)(Q) = 6^-1 [q^Q] G_2 for all Q <= 131
+  [ok]   alpha_(13,4)(Q) = 2^-1 [q^Q] G_4 for all Q <= 131
+  [ok]   [q^n]H_j (n=1,2,4) = [[8, 6, 2], [5, 9, 0], [8, 11, 9]], det = 6
+  [ok]   [q^n](T(431)-2)H_j = [[6, 6, 2], [7, 9, 0], [6, 11, 9]], det = 11
+  [ok]   x_j = [q^(9^j)] R_13 = [0, 8, 9, 10]
+  [ok]   [q] P(T_3) R_13 = 6 != 0, so R_13 lies outside the packet
+  [info] ---------------- p = 17: d = 80, k = 161, weight 161+1/2
+  [ok]   G_j = q^j + O(q^(j+1)), 0 <= j <= 80
+  [ok]   B_17 lies in span(G_j) (coefficient d+1 = 81 matches: Sturm)
+  [ok]   B_17 = sum c_j G_j through q^41415 (beyond Sturm bound)
+  [ok]   matrix of T(9) on span(G_j): every column Sturm-checked at q^(d+1)
+  [ok]   matrix of T(25) on span(G_j): Sturm-checked
+  [ok]   minimal polynomial of B_17 under T(9) has degree 4, simple roots [0, 3, 4, 5]
+  [ok]   minimal polynomial of B_17 under T(25) has degree 4, simple roots [6, 8, 10, 15]
+  [ok]   e_(17,0) is a nonzero T(9)-eigenvector with eigenvalue 0
+  [ok]   e_(17,3) is a nonzero T(9)-eigenvector with eigenvalue 3
+  [ok]   e_(17,4) is a nonzero T(9)-eigenvector with eigenvalue 4
+  [ok]   e_(17,5) is a nonzero T(9)-eigenvector with eigenvalue 5
+  [ok]   B_17 = sum_lambda e_(17,lambda)
+  [ok]   every component is supported on (n/17) = -1 (through q^41415)
+  [ok]   each component: coordinates c_0 = c_1 = 0 and sum c_j 16^-j = 0, i.e. factor Theta^3 F^2 (Y-16F)
+  [ok]   matrix of U(4) on span(G_j): Sturm-checked
+  [ok]   W_4 (Theta -> Theta, F -> Y/16 - F) is an involution on span(G_j)
+  [ok]   T(9) commutes with U(4) and with W_4 on the full space
+  [ok]   T(25) commutes with U(4) and with W_4 on the full space
+  [ok]   lambda=0: rank 79/81, dim 2 = span(e, U4 e); W4 preserves it; U4 = [[0, 15], [1, 16]], W4 = [[1, 15], [0, 16]] in basis (e, U4 e); [U4,W4] != 0
+  [ok]   lambda=3: rank 79/81, dim 2 = span(e, U4 e); W4 preserves it; U4 = [[0, 15], [1, 7]], W4 = [[7, 5], [4, 10]] in basis (e, U4 e); [U4,W4] != 0
+  [ok]   lambda=4: rank 79/81, dim 2 = span(e, U4 e); W4 preserves it; U4 = [[0, 15], [1, 3]], W4 = [[12, 5], [2, 5]] in basis (e, U4 e); [U4,W4] != 0
+  [ok]   lambda=5: support-constrained T(9)-eigenspace has rank 80/81, dimension 1, spanned by e
+  [ok]   for every odd prime Q <= 131, Q != 17: T(Q^2) B_17 = sum alpha(Q) e_lambda (Sturm-checked)
+  [ok]   B_17 | T(17^2) = 0 mod 17
+  [ok]   alpha(131) = [16, 9, 13, 13]
+  [ok]   Eisenstein component: alpha_(p,4)(Q) = 1 + Q for all tested Q
+  [ok]   alpha(3) = (lambda) for each component
+  [ok]   period table L_(p,Q) reproduced for all 30 primes Q (shortest: 16)
+  [ok]   every period divides p(p^2-1) = 4896
+  [ok]   T(9)-periodicity along powers of 3: period 96 mod 17
+  [ok]   square-index recurrences c(Q^2 t) = (alpha - (-t/Q)) c(t), c(Q^(2j+2)t) = alpha c(Q^(2j)t) - Q c(Q^(2j-2)t) on the series
+  [ok]   mixed-prime first step: c(3^2 5^2 n) = (alpha3 - (-n/3))(alpha5 - (-n/5)) c(n)
+  [ok]   e_(17,4) = N_17(9 H + 3 H|U4) mod 17 through q^600 (Sturm bound 225)
+  [ok]   [q] Sh_5(e_(p,lambda)) = [q^5] e = [15, 15, 6, 10] (all units)
+  [ok]   first Shimura coefficient equals [q^t] e
+  [ok]   alpha_(p,lambda)(Q) = [q^Q]h / [q]h for every odd Q <= 91, Q != p (Shimura--Hecke compatibility)
+  [ok]   h_(p,lambda) | T(Q) = alpha(Q) h for Q = 3, 5, 7 on the computed range
+  [ok]   Sh_5(e_(17,5)) = G_34 mod 17 through q^91 (Sturm bound 80); [q^81] = 10
+  [ok]   G_34 | T(3) = 5 G_34 mod 17
+  [ok]   M_34(Gamma0(2)) mod 17 (dim 9): the 5-eigenspace of T(3) is one-dimensional
+  [ok]   alpha_(17,5)(Q) = 10^-1 [q^Q] G_34 for all Q <= 131 (incl. Q = 5)
+  [ok]   the weight-18 level-2 form matching q^0..q^4 has [q^5] = 3, whereas [q^5]h = 15
+  [ok]   weight 2 excluded: M_2(Gamma0(2)) = F A_2 has nonzero constant term
+  [ok]   Sh_5(e_(17,0)) agrees with its weight-322 level-2 interpolation through q^91
+  [ok]   Sh_5(e_(17,3)) agrees with its weight-322 level-2 interpolation through q^91
+  [ok]   Sh_5(e_(17,4)) agrees with its weight-322 level-2 interpolation through q^91
+  [ok]   Sh_5(e_(17,5)) agrees with its weight-322 level-2 interpolation through q^91
+  [ok]   [q^n]H_lambda (n=1,2,3,5) = [[15, 15, 6, 10], [6, 11, 2, 7], [0, 11, 7, 16], [4, 1, 2, 15]], det = 12
+  [ok]   [q^n](T(1999)-7)H_lambda = [[5, 3, 7, 13], [2, 9, 8, 4], [0, 9, 11, 14], [7, 7, 8, 11]], det = 13
+  [ok]   x_j = [q^(9^j)] R_17 = [8, 13, 8, 10, 12]
+  [ok]   [q] P(T_3) R_17 = 4 != 0, so R_17 lies outside the packet
+  [info] wrote data/packets.json (eigenvalues and periods)
+-- Hecke packets in characteristics 13 and 17: 100 passed, 0 failed

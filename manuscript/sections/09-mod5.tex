@@ -1,0 +1,84 @@
+\section{An all-prime Hecke eigenform in characteristic 5}\label{sec:mod5}
+
+For $p=5$ we have $m_5=3$, $\eps_5=1$ and $k_5=17$. By \eqref{eq:Bpcoef},
+$B_5\equiv\sum(n^3-n)a(n)q^n$, and its polynomial form is given in \cref{ex:W5}. Let $\Hc_{17}=\sum H(17,n)q^n$ be
+Cohen's series of weight $35/2$, so that $\Hc_{17}|T(Q^2)=(1+Q^{33})\Hc_{17}$. Using the theta operator
+\eqref{eq:thetaop} with $p=5$, define
+\[
+  \Pk_5(f)=\tfrac12\bigl(\vth_5^4f-E_4^3\,\vth_5^2f\bigr),
+\]
+which for $f=\Hc_{17}$ has weight $35/2+24=83/2$. By \ref{M:eis},
+\begin{equation}\label{eq:P5}
+  \coef n\Pk_5(\Hc_{17})\equiv\frac{n^4-n^2}{2}\,H(17,n)\pmod5,
+\end{equation}
+and $\frac{n^4-n^2}2\equiv1$ if $\leg n5=-1$ and $\equiv0$ otherwise.
+
+\begin{proposition}\label{prop:cohen35}
+The series $\Hc_{17}$ is $5$-integral, and $E_4^6B_5\equiv4\,\Pk_5(\Hc_{17})\pmod5$. Equivalently, for all $n\ge0$,
+\[
+  (n^3-n)\,\op(4n)\equiv2\,(n^4-n^2)\,H(17,n)\pmod5 .
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:basis}, $\Hc_{17}=\sum_{j=0}^{8}c_j\Th^{35-4j}F^j$ with rational $c_j$ determined by the
+first nine coefficients. Solving the triangular system with the values $H(17,n)$, $n\le8$, from
+\eqref{eq:cohenH} gives $5$-integral $c_j$ with reductions $(2,0,0,4,1,3,0,3,1)$. This expansion is an
+identity because the Sturm bound in weight $35/2$ is $9$ and the coefficients at $q^9$ agree as well.
+Hence $\Hc_{17}$ is $5$-integral and
+\[
+  \Hc_{17}\equiv2+4q^3+2q^7+2q^8+q^{12}+2q^{15}+2q^{20}+O(q^{22})\pmod5 .
+\]
+Both $E_4^6B_5$ and $\Pk_5(\Hc_{17})$ are reductions of $5$-integral holomorphic forms of weight $83/2$ on
+$\G4$, by \cref{thm:lift} and the construction. After multiplication by $\Th$ the Sturm bound is $21$.
+With $B_5\equiv q^3+3q^7+3q^8+4q^{12}+O(q^{22})$ and \eqref{eq:P5}, the first $22$ coefficients of
+$E_4^6B_5-4\Pk_5(\Hc_{17})$ vanish modulo~$5$. Since $E_4\equiv1$, the coefficient form follows.
+\end{proof}
+
+\begin{theorem}\label{thm:mod5eig}
+For every odd prime $Q\ne5$, $B_5|T(Q^2)\equiv(1+Q)B_5\pmod5$, with $T(Q^2)$ in weight $35/2$.
+\end{theorem}
+
+\begin{proof}
+Put $R(n)=(n^4-n^2)/2$. For $Q\ne5$ we have $R(Q^2n)\equiv R(n)$, and $R(n/Q^2)\equiv R(n)$ when
+$Q^2\mid n$. In weight $83/2$ ($k=41$) the Hecke coefficients are $Q^{40}\equiv Q^{16}\equiv1$ and
+$Q^{81}\equiv Q^{33}\equiv Q$ modulo $5$, and $(-1)^{41}=(-1)^{17}$. Hence the formulas
+\eqref{eq:hecke} in weights $35/2$ and $83/2$ agree modulo~$5$, and multiplication of coefficients by
+$R(n)$ commutes with $T(Q^2)$. Since $\Hc_{17}|T(Q^2)=(1+Q^{33})\Hc_{17}$ and $Q^{33}\equiv Q$,
+\cref{prop:cohen35} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mod5}]
+Let $\leg n5=-1$. Then $\varphi_5(n)=n^3-n\equiv-2n\not\equiv0$, and $\varphi_5(Q^2n)\equiv Q^2\varphi_5(n)$.
+By \cref{lem:heckefilter} and \cref{thm:mod5eig},
+$Q^2\varphi_5(n)\bigl(a(Q^2n)+Q^{-2}\leg{-n}Qa(n)+Q^{-3}a(n/Q^2)\bigr)\equiv(1+Q)\varphi_5(n)a(n)$.
+Dividing by $Q^2\varphi_5(n)$ gives the stated recurrence. If $Q\equiv3\pmod5$,
+$Q\nmid n$ and $\leg{-n}Q=-1$, then $1+Q+1\equiv0$, so $a(Q^2n)\equiv0$. The statement for
+$j\equiv1\pmod4$ is \cref{cor:tower5}.
+\end{proof}
+
+\begin{corollary}\label{cor:tower5}
+Let $\leg n5=-1$, and let $Q\equiv3\pmod5$ be prime with $Q\nmid n$ and $\leg{-n}Q=-1$. Then
+\[
+  \op(4Q^{2j}n)\equiv\bigl(4^{j+1}+2^{j+1}\bigr)\op(4n)\pmod5\qquad(j\ge0).
+\]
+In particular $\op(4Q^{8t+2}n)\equiv0\pmod5$ for all $t\ge0$. For fixed $n$ such primes $Q$ have natural
+density $1/8$.
+\end{corollary}
+
+\begin{proof}
+With $u_j=a(Q^{2j}n)$ we have $u_1=0$, and for $j\ge1$ \cref{thm:mod5} gives $u_{j+1}=u_j-3u_{j-1}$,
+since $Q^{-2}=4$ and $Q^{-3}=3$ in $\F_5$. As $X^2-X+3=(X-2)(X-4)$, this gives the formula, which
+vanishes iff $2^j\equiv-1$, i.e.\ $j\equiv1\pmod4$. The density follows from Chebotarev's theorem for
+$\Q(\sqrt{-n},\zeta_5)$: the field $\Q(\sqrt{-n})$ is imaginary, the quadratic subfield of $\Q(\zeta_5)$ is
+real, and the two conditions single out one element of a Galois group of order~$8$.
+\end{proof}
+
+\begin{remark}\label{rem:doulin}
+On the classes $n\equiv1,2\pmod4$ with $\leg n5=-1$ the vanishing of $B_5$ is equivalent to the known
+congruences $\op(80t+r)\equiv0\pmod5$ for $r=8,52,68,72$, due to Dou and Lin \cite{DouLin}. They were
+extended modulo $25$ by Chern and Dastidar \cite{ChernDastidar}. The new content of this section is the
+eigenrelation of \cref{thm:mod5eig} at all odd primes. Its recurrences do not require a factor $5$ in the
+argument. A second, independent form with the same eigenvalues is discussed in
+\cref{prop:shared5}.
+\end{remark}

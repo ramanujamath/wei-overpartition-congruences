@@ -1,0 +1,37 @@
+== miscellaneous finite claims ==
+  [ok]   p=13, k=97: L(1-k,chi_D) = (1-chi_D(p)) L(0,chi_D) mod p for 11 fundamental D
+  [ok]   p=13: L(1-k, chi_-52) is p-integral (ramified case)
+  [ok]   p=13: k = 1 mod p-1 and zeta(1-2k) is p-integral
+  [ok]   p=17, k=161: L(1-k,chi_D) = (1-chi_D(p)) L(0,chi_D) mod p for 11 fundamental D
+  [ok]   p=17: L(1-k, chi_-68) is p-integral (ramified case)
+  [ok]   p=17: k = 1 mod p-1 and zeta(1-2k) is p-integral
+  [ok]   conjugation by translation j/L preserves d mod 4 and the Kronecker symbol (c/d) (47460 random cases)
+  [ok]   p=5: Delta_p(2,7) = 4 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=7: Delta_p(1,22) = 3 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=11: Delta_p(1,12) = 4 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=13: Delta_p(2,15) = 12 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=17: Delta_p(3,20) = 4 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=19: Delta_p(1,20) = 8 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=23: Delta_p(1,24) = 17 != 0, so B_p != P(D) (A|U(p))
+  [ok]   p=5: det M_p for n = (7, 12, 17) is 3 != 0 (two extracted twists do not suffice)
+  [ok]   p=7: det M_p for n = (8, 15, 22) is 4 != 0 (two extracted twists do not suffice)
+  [ok]   p=11: det M_p for n = (1, 12, 23) is 7 != 0 (two extracted twists do not suffice)
+  [ok]   p=13: det M_p for n = (2, 15, 28) is 1 != 0 (two extracted twists do not suffice)
+  [ok]   p=17: det M_p for n = (3, 20, 37) is 6 != 0 (two extracted twists do not suffice)
+  [ok]   p=19: det M_p for n = (1, 20, 39) is 16 != 0 (two extracted twists do not suffice)
+  [ok]   p=23: det M_p for n = (1, 24, 47) is 12 != 0 (two extracted twists do not suffice)
+  [ok]   p=13, Q=431: Q^8 (1 + Q^9) = 2 mod 13; 1 + Q = 3
+  [ok]   p=17, Q=1999: Q^10 (1 + Q^13) = 7 mod 17; 1 + Q = 11
+  [ok]   coincidence sets x^(2r)+x^(2r-3) = 1+x: [1, 5, 8, 12] (p=13), [1, 16] (p=17)
+  [ok]   [q^2] g_13 = pbar(26) = 4 mod 13, [q] g_17 = pbar(17) = 8 mod 17
+  [ok]   [q^2] R_13 = 2^4 * 4 = 12 mod 13
+  [ok]   weight differences 16, 29, 67, 92, 154, 191; only the first is divisible by p - 1
+  [ok]   pbar(17 Q^2 m) = 0 mod 17 for Q = 29 (12 mod 17), (-m/Q) = -1, m = 3 mod 8 (24 cases)
+  [ok]   pbar(17 Q^2 m) = 0 mod 17 for Q = 11 (11 mod 17), (-m/Q) = +1, m = 3 mod 8 (154 cases)
+  [ok]   pbar(17 Q^2 m) = 0 mod 17 for Q = 113 (11 mod 17), (-m/Q) = +1, m = 3 mod 8 (1 cases)
+  [ok]   p=13: Sturm bound for weight k_p + p^2 on Gamma0(4) is 133
+  [ok]   p=17: Sturm bound for weight k_p + p^2 on Gamma0(4) is 225
+  [ok]   p=7: level-256 integral-weight Sturm bound 16(p+1)^2 = 1024
+  [ok]   p=19: level-256 integral-weight Sturm bound 16(p+1)^2 = 6400
+  [ok]   R_p = d_p + 2: 50 and 82, so N_p = 100 and 164
+-- miscellaneous finite claims: 35 passed, 0 failed

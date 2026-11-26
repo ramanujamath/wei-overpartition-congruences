@@ -1,0 +1,28 @@
+== mod 7 Radu--Sellers certificate (Theorem 1.2) ==
+  [ok]   kappa = gcd(m^2 - 1, 24) = 3
+  [ok]   sum delta r_delta = 0
+  [ok]   square-class orbit P_(896,r)(176) = [176, 688, 816]
+  [ok]   (i) every prime dividing m divides N
+  [ok]   (ii) delta | mN whenever r_delta != 0
+  [ok]   (iii) kappa N sum r_delta mN/delta = -12644352 = 0 mod 24
+  [ok]   (iv) kappa N sum r_delta = -168 = 0 mod 8
+  [ok]   (v) 24m / gcd(kappa(-24t - sum delta r_delta), 24m) = 56 divides N
+  [ok]   (vi) m even: prod delta^|r_delta| = 2^1 * 1; 4 | kappa N = 168 and 8 | N s = 56
+  [ok]   gcd(c, 56/c) in {1,2} for all c | 56, so {1/c} is a full set of cusps
+  [info] c= 1: p_mr = -56, p*_r' = 6277/112, sum = 5/112
+  [info] c= 2: p_mr = 0, p*_r' = 0, sum = 0
+  [info] c= 4: p_mr = 0, p*_r' = 0, sum = 0
+  [info] c= 7: p_mr = -8/7, p*_r' = 19/16, sum = 5/112
+  [info] c= 8: p_mr = 0, p*_r' = 0, sum = 0
+  [info] c=14: p_mr = 0, p*_r' = 0, sum = 0
+  [info] c=28: p_mr = 0, p*_r' = 0, sum = 0
+  [info] c=56: p_mr = 0, p*_r' = 0, sum = 0
+  [ok]   all eight cusp inequalities p_mr + p*_r' >= 0 hold
+  [ok]   cusp values agree with Table 1 of the original manuscript
+  [ok]   [SL2(Z) : Gamma0(56)] = 96
+  [ok]   nu = 176053/56 = 3143 + 45/56
+  [ok]   overpartition table reaches index 2816944
+  [ok]   pbar(896n + t) = 0 mod 7 for all 0 <= n <= 3143, t in {176, 688, 816}  (9432 coefficients)
+  [ok]   pbar(16m) = 0 mod 7 for all m < 246250, m = 3 mod 8, (m/7) = 1
+  [ok]   the classes t/16 mod 56 are exactly m = 3 mod 8 with (m/7) = 1
+-- mod 7 Radu--Sellers certificate (Theorem 1.2): 18 passed, 0 failed

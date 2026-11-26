@@ -1,0 +1,7 @@
+check_lift.py                -- polynomial lift (Sections 2 and 4): 48 passed, 0 failed  (0.9 s)
+check_mod7.py                -- mod 7 Radu--Sellers certificate (Theorem 1.2): 18 passed, 0 failed  (0.2 s)
+check_cohen.py               -- Cohen--Eisenstein congruences mod 17 and 23: 41 passed, 0 failed  (68.1 s)
+check_projected_hecke.py     -- projected Hecke relations modulo 19 and 7: 36 passed, 0 failed  (0.7 s)
+check_mod5.py                -- characteristic 5 (Section 9): 16 passed, 0 failed  (0.7 s)
+check_packets.py             -- Hecke packets in characteristics 13 and 17: 100 passed, 0 failed  (5.4 s)
+check_misc.py                -- miscellaneous finite claims: 35 passed, 0 failed  (3.5 s)

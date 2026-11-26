@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% ------------------------------------------------------------------ theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+
+% ------------------------------------------------------------------ notation
+\newcommand{\op}{\overline{p}}                 % overpartition function
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Zp}{\Z_{(p)}}
+\newcommand{\Hp}{\mathbb{H}}
+\newcommand{\SL}{\mathrm{SL}_2(\Z)}
+\newcommand{\G}[1]{\Gamma_0(#1)}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\coef}[1]{[q^{#1}]}
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\Th}{\Theta}
+\newcommand{\Thm}{\Theta^{-}}                   % Theta(-q)
+\newcommand{\Mk}[2]{M_{#1}(\Gamma_0(#2))}
+\newcommand{\Sk}[2]{S_{#1}(\Gamma_0(#2))}
+\newcommand{\Hc}{\mathcal{H}}                   % Cohen series
+\newcommand{\Hu}{\mathfrak{H}}                  % Hurwitz generating series
+\newcommand{\Pk}{\mathcal{P}}
+\newcommand{\Mp}{\mathcal{M}}
+\newcommand{\Wsp}{\mathcal{W}}
+\newcommand{\Vp}{\mathbf{V}}
+\newcommand{\T}{T}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\vth}{\vartheta}
+\newcommand{\eps}{\varepsilon}
+
+\title{Polynomial lifts and Hecke arithmetic of overpartitions}
+\author{}
+\date{\today}
+\subjclass[2020]{11P83 (primary); 11F37, 11F33, 11F25 (secondary)}
+\keywords{overpartitions, Ramanujan-type congruences, half-integral weight modular forms, Cohen Eisenstein series, Hecke operators, Shimura correspondence, Sturm bound}
+
+\begin{document}
+
+\begin{abstract}
+Let $\op(n)$ denote the number of overpartitions of $n$. For every prime $p\ge 5$ we show that
+the quadratic-character filter
+\[
+  \sum_{n\ge0}\Bigl(\leg{n}{p}+\eps_p\Bigr)n\,\op(4n)\,q^n,\qquad \eps_p=(-1)^{(p+1)/2},
+\]
+is congruent modulo $p$ to $\Th^3W_p(\Th^4,F)$, where $\Th$ is the Jacobi theta series,
+$F=\eta(4\tau)^8/\eta(2\tau)^4$, and $W_p$ is an explicit homogeneous polynomial.
+In particular the filter is the reduction of a holomorphic modular form of weight $p(p+2)/2$
+on $\G4$, although the generating function of $\op(4n)$ itself is only weakly holomorphic.
+Together with the Radu--Sellers method, Cohen's Eisenstein series of half-integral weight and the
+Shimura correspondence, this lift proves the four families of congruences conjectured by Wei
+modulo $7$, $17$, $19$ and $23$. It also gives prime-indexed Hecke recurrences and infinite
+towers of congruences. In characteristic $5$ the filtered form is a Hecke eigenform for every odd prime. In
+characteristics $13$ and $17$ it splits into three, respectively four, simultaneous Hecke
+eigenforms for all odd primes $Q\ne p$. Consequences include periodicity of
+$\op(4Q^{2j}n)$ in $j$ with a period independent of $Q$, an identification of one eigencomponent with
+Hurwitz class numbers, and explicit Shimura images of low weight. All finite computations are
+reproducible with the accompanying programs.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-notation}
+\input{sections/03-certificates}
+\input{sections/04-lift}
+\input{sections/05-mod7}
+\input{sections/06-mod17}
+\input{sections/07-mod19}
+\input{sections/08-mod23}
+\input{sections/09-mod5}
+\input{sections/10-packets}
+\input{sections/11-hurwitz}
+\input{sections/12-shimura}
+\input{sections/13-uniform}
+\input{sections/14-literature}
+\input{sections/15-computations}
+
+\input{sections/references}
+
+\end{document}

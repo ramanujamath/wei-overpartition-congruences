@@ -1,0 +1,98 @@
+\section{A Cohen--Shimura decomposition modulo 23}\label{sec:mod23}
+
+Wei \cite{Wei} also proved
+\begin{equation}\label{eq:C23}
+  C_{23}:=\Th^{21}+9F\Th^{17}+5F^2\Th^{13}+14F^3\Th^9+17F^4\Th^5+20F^5\Th\equiv\sum_{n\ge0}(-1)^n\op(23n)q^n\pmod{23}.
+\end{equation}
+With $B_j=F^j\Th^{21-4j}$ ($0\le j\le5$) define the integral forms
+\begin{equation}\label{eq:US}
+\begin{aligned}
+  \mathcal U&=B_0-42B_1+588B_2-2912B_3+2496B_4,\\
+  \mathcal S&=B_1-34B_2+336B_3-800B_4+512B_5=\sum_{n\ge1}s(n)q^n .
+\end{aligned}
+\end{equation}
+Thus $\mathcal U=1+O(q^2)$ and $\mathcal S=q+O(q^2)$. Moreover $s(4)=-56$, $s(9)=30969$ and $s(25)=-4330535$.
+
+\begin{proposition}\label{prop:plus23}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathcal U,\mathcal S\in M^+_{21/2}(\G4)$, and $\mathcal S$ is a cusp form.
+\item $\Sh_1^+(\mathcal S)=\Delta E_8$. Consequently $\mathcal S|T(Q^2)=a_{20}(Q)\mathcal S$ for every odd prime $Q$.
+\item $\Hc_{10}=\frac{174611}{6600}\,\mathcal U-\frac1{132}\,\mathcal S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For $k=10$ the plus-space condition requires $\coef n=0$ for $n\equiv2,3\pmod4$. The projections
+$\Pi_{4,2}$ and $\Pi_{4,3}$ of $\mathcal U$ and $\mathcal S$ are integral forms of weight $21/2$ on $\G{64}$
+(\cref{lem:projection}) with Sturm bound $88$. All their coefficients through $q^{88}$ vanish as exact
+integers, so the projections are zero. For cuspidality write $x=F/\Th^4$; then $\mathcal S=\Th^{21}P(x)$
+with
+\[
+  P(x)=x-34x^2+336x^3-800x^4+512x^5=x(2x-1)(16x-1)(16x^2-16x+1).
+\]
+The cusps of $\G4$ are $\infty,0,\frac12$. At $\infty$, $\mathcal S=q+O(q^2)$. At $\frac12$, $\Th$ has
+positive order and $F$ has order $0$, so every monomial $B_j$ with $j\le5$ vanishes there. At $0$,
+\eqref{eq:W4} gives $x|W_4=\frac1{16}-x\to\frac1{16}$ as $\Im\tau\to\infty$, and $P(\frac1{16})=0$.
+
+(ii) $\dim S^+_{21/2}(\G4)=\dim S_{20}(\SL)=1$ \cite{Kohnen80}, so $\Sh_1^+(\mathcal S)$ is a multiple of
+$\Delta E_8$. Since its $q$-coefficient is $s(1)=1$, the multiple is $1$. Kohnen's isomorphism is
+Hecke-equivariant, which gives the eigenvalue.
+
+(iii) Both sides lie in $M_{21/2}(\G4)$, whose Sturm bound is $5$. The right side has coefficients
+$\frac{174611}{6600},-\frac1{132},0,0,-\frac{523777}{132},-\frac{825502}{25}$ at $q^0,\dots,q^5$. These equal
+$\zeta(-19)$, $H(10,1),\dots,H(10,5)$, the last two being $\zeta(-9)(1+2^{19}-2^9)$ and $L(-9,\chi_5)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mod23}]
+Both denominators in \cref{prop:plus23}(iii) are prime to $23$, and $\Hc_{10}\equiv5\,\mathcal U+4\mathcal S$, so
+$6\Hc_{10}-2\mathcal S\equiv7\,\mathcal U-\mathcal S\pmod{23}$. The form $\Pi_{8,5}(C_{23}-7\,\mathcal U+\mathcal S)$ has weight
+$21/2$ on $\G{256}$ and Sturm bound $352$. Its $44$ coefficients with $n\le352$ vanish modulo~$23$, so
+$\Pi_{8,5}C_{23}\equiv\Pi_{8,5}(6\Hc_{10}-2\mathcal S)$. Since $m\equiv5\pmod8$ is odd, \eqref{eq:C23} gives
+\eqref{eq:mod23}. Apply $T(Q^2)$ with $k=10$, using \cref{lem:projhecke}, $\Hc_{10}|T(Q^2)=(1+Q^{19})\Hc_{10}$
+and \cref{prop:plus23}(ii):
+\begin{align*}
+  -\op(23Q^2m)&\equiv6\bigl[(1+Q^{19})H(10,m)-Q^9\leg mQH(10,m)-Q^{19}H(10,m/Q^2)\bigr]\\
+  &\quad-2\bigl[a_{20}(Q)s(m)-Q^9\leg mQs(m)-Q^{19}s(m/Q^2)\bigr].
+\end{align*}
+Eliminating $s$ with \eqref{eq:mod23} gives \eqref{eq:mod23hecke}. For $Q=13$,
+$a_{20}(13)\equiv3\equiv1+13^{19}$ and $1+13^{19}-13^9\equiv0\pmod{23}$. If $\leg m{13}=1$, then
+$13\nmid m$ and $\op(23\cdot13^2m)\equiv0$.
+\end{proof}
+
+\begin{corollary}[Scalar primes and towers modulo $23$]\label{cor:tower23}
+If $a_{20}(Q)\equiv1+Q^{19}\pmod{23}$, then for $m\equiv5\pmod8$
+\[
+  \op(23Q^2m)\equiv\Bigl(1+Q^{19}-Q^9\leg mQ\Bigr)\op(23m)-Q^{19}\op\Bigl(\frac{23m}{Q^2}\Bigr)\pmod{23}.
+\]
+Among odd primes $Q\le500$ this condition holds exactly for
+\[
+  Q\in\{5,13,17,31,97,103,139,167,173,181,313,421,449\}.
+\] If moreover $Q\nmid m$, put $b=Q^{19}$ and
+$c=Q^9\leg mQ$ in $\F_{23}$. Then for every $j\ge0$
+\[
+  \op(23Q^{2j}m)\equiv\Bigl(1+(b-c)\sum_{i=0}^{j-1}b^i\Bigr)\op(23m)\pmod{23}.
+\]
+In particular $\op(23Q^{2j}m)\equiv0\pmod{23}$ in the following cases:
+\begin{center}
+\begin{tabular}{ccc|ccc}
+\toprule
+$Q$ & $\leg mQ$ & $j$ & $Q$ & $\leg mQ$ & $j$\\
+\midrule
+$13$ & $+1$ & $1\pmod{11}$ & $17$ & $+1$ & $16\pmod{22}$\\
+$5$ & $-1$ & $12\pmod{22}$ & $181$ & $-1$ & $1\pmod{22}$\\
+$5$ & $+1$ & $15\pmod{22}$ & $181$ & $+1$ & $15\pmod{22}$\\
+$17$ & $-1$ & $8\pmod{22}$ & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $Q=31$ there are no such zeros.
+\end{corollary}
+
+\begin{proof}
+The first formula is \eqref{eq:mod23hecke} with vanishing last term. The list of primes follows from the
+exact formula $a_{20}(n)=\tau(n)+480\sum_{r=1}^{n-1}\sigma_7(r)\tau(n-r)$, with $\tau(n)$ computed from
+$q\prod(1-q^j)^{24}$. Writing $u_j=\op(23Q^{2j}m)$, we have $u_{j+1}=(1+b)u_j-bu_{j-1}$ for $j\ge1$ and
+$u_1=(1+b-c)u_0$. Hence $u_{j+1}-u_j=b(u_j-u_{j-1})$, so $u_j-u_{j-1}=b^{j-1}(b-c)u_0$, and summation
+gives the formula. In the table, the matrix of the recurrence has order $11$ for $Q=13$ and $22$
+otherwise, and \cref{lem:recurrence} applies.
+\end{proof}

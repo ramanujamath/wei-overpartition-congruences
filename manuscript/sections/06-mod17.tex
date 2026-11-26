@@ -1,0 +1,80 @@
+\section{A Cohen--Eisenstein congruence modulo 17}\label{sec:mod17}
+
+Wei \cite{Wei} proved the extraction congruence
+\begin{equation}\label{eq:C17}
+  C_{17}:=\Th^{15}+13F\Th^{11}+13F^2\Th^7\equiv\sum_{n\ge0}(-1)^n\op(17n)q^n\pmod{17}.
+\end{equation}
+
+\begin{proposition}\label{prop:cohen17}
+In $M_{15/2}(\G4)$ one has the exact identity
+\begin{equation}\label{eq:H15}
+  \Hc_7=-\frac1{12}\Th^{15}+\frac52F\Th^{11}-20F^2\Th^7+\frac{56}3F^3\Th^3 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Both sides lie in $M_{15/2}(\G4)$, and by \cref{lem:sturmhalf} it suffices to compare $q^0,\dots,q^4$.
+Both sides have coefficients $-\frac1{12},0,0,-\frac{14}3,-\frac{61}2$. On the left these are
+$\zeta(-13)$, $H(7,1)=H(7,2)=0$, $H(7,3)=L(-6,\chi_{-3})$ and $H(7,4)=L(-6,\chi_{-4})$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:mod17}]
+Comparing coefficients of the polynomial expressions gives
+\[
+  C_{17}\equiv2\Hc_7+2K\pmod{17},\qquad K=2\Th^{15}+4F\Th^{11}+F^2\Th^7+4F^3\Th^3 .
+\]
+By \cref{lem:projection}, $\Pi_{8,3}K$ is a $17$-integral form of weight $15/2$ on $\G{256}$. Its
+Sturm bound is $256$ (\cref{tab:sturm}), and $\coef nK\equiv0\pmod{17}$ for the $32$ indices
+$n\le256$ with $n\equiv3\pmod 8$. Hence $\Pi_{8,3}K\equiv0$, and so
+$\Pi_{8,3}C_{17}\equiv2\,\Pi_{8,3}\Hc_7$. For odd $m$ the sign in \eqref{eq:C17} is $-1$, which gives
+\eqref{eq:mod17}. Next, $\Hc_7|T(Q^2)=(1+Q^{13})\Hc_7$ for every odd prime $Q$, and $\Pi_{8,3}$ commutes
+with $T(Q^2)$ (\cref{lem:projhecke}). Applying \eqref{eq:hecke} with $k=7$ to the identity
+$\Pi_{8,3}\Hc_7=\sum_{m\equiv3\,(8)}H(7,m)q^m$ and substituting \eqref{eq:mod17} gives
+\eqref{eq:mod17hecke}. Since this is an identity of characteristic-zero forms reduced afterwards,
+$Q=17$ is allowed (\cref{rem:Qisp}). Finally, $1+Q^{13}-Q^6\equiv0$ for $Q\equiv11$ and
+$1+Q^{13}+Q^6\equiv0$ for $Q\equiv12\pmod{17}$. If $\leg{-m}{Q}=\pm1$ then $Q\nmid m$, and the last term of
+\eqref{eq:mod17hecke} vanishes. For $Q=11$, $\leg{-m}{11}=-\leg m{11}$.
+\end{proof}
+
+\begin{corollary}[Towers modulo $17$]\label{cor:tower17}
+Let $Q$ be an odd prime, $m\equiv3\pmod8$ with $Q\nmid m$, and put $t=Q^{13}$, $v=Q^6$ and
+$s=\leg{-m}{Q}$ in $\F_{17}$. Then $u_j=\op(17Q^{2j}m)\bmod17$ satisfies
+\[
+  u_1=(1+t-sv)u_0,\qquad u_{j+1}=(1+t)u_j-tu_{j-1}\quad(j\ge1).
+\]
+Hence $u_j=\frac{(t-sv)t^j+sv-1}{t-1}u_0$ if $t\ne1$, and $u_j=(1+j(1-sv))u_0$ if $t=1$. In particular
+$\op(17Q^{2j}m)\equiv0\pmod{17}$ in the following cases:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$Q$ & condition & $j$\\
+\midrule
+$11$ & $\leg m{11}=-1$ & $j\equiv1\pmod{16}$\\
+$11$ & $\leg m{11}=+1$ & $j\equiv4\pmod{16}$\\
+$29$ & $\leg m{29}=-1$ & $j\equiv1\pmod{16}$\\
+$29$ & $\leg m{29}=+1$ & $j\equiv3\pmod{16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}
+For $j\ge1$ the index $Q^{2j}m$ is divisible by $Q$, so the middle term of \eqref{eq:mod17hecke} vanishes.
+This gives the recurrence, and solving it gives the closed form. In each tabulated case the matrix
+$\left(\begin{smallmatrix}1+t&-t\\1&0\end{smallmatrix}\right)$ has order dividing $16$ in $\mathrm{GL}_2(\F_{17})$, and the closed form
+vanishes at the smallest listed $j$. \Cref{lem:recurrence} gives the full residue class.
+(For $Q=29$, $\leg{-1}{29}=1$, so $s=\leg m{29}$; for $Q=11$, $s=-\leg m{11}$.)
+\end{proof}
+
+\begin{corollary}[A positive density of Hecke primes]\label{cor:density17}
+Fix $m\equiv3\pmod8$. The set of primes $Q$ with $Q\equiv11\pmod{17}$ and $\leg{-m}Q=1$, or with
+$Q\equiv12\pmod{17}$ and $\leg{-m}Q=-1$, has natural density $1/16$. For each such $Q$,
+$\op(17Q^2m)\equiv0\pmod{17}$.
+\end{corollary}
+
+\begin{proof}
+Let $K=\Q(\sqrt{-m})$ and $L=\Q(\zeta_{17})$. The only quadratic subfield of $L$ is $\Q(\sqrt{17})$, which is
+real, so $K\cap L=\Q$ and $\mathrm{Gal}(KL/\Q)\cong C_2\times C_{16}$. For $Q\nmid34m$ the Frobenius of $Q$
+in $KL$ determines $Q\bmod17$ and $\leg{-m}{Q}$. The two conditions describe two of the $32$ elements of
+the Galois group, so the Chebotarev density theorem gives density $2/32$.
+\end{proof}

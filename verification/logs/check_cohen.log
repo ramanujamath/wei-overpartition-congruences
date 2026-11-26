@@ -1,0 +1,43 @@
+== Cohen--Eisenstein congruences mod 17 and 23 ==
+  [ok]   Prop 6.1: H_15/2 = -Th^15/12 + 5/2 F Th^11 - 20 F^2 Th^7 + 56/3 F^3 Th^3 exactly, through q^80
+  [ok]   first coefficients -1/12, 0, 0, -14/3, -61/2
+  [ok]   C - 2 H_15/2 = 2K mod 17 (all coefficients through q^520)
+  [ok]   R_3 K = 0 mod 17: [q^n]K = 0 for n = 3 mod 8, n <= 520 (Sturm bound 256)
+  [ok]   Wei's extraction: [q^n]C = (-1)^n pbar(17n) mod 17, n <= 20000
+  [ok]   Theorem 1.3: pbar(17m) = -2 H(7,m) mod 17 for m = 3 mod 8, m < 600 (Cohen numbers from Bernoulli numbers)
+  [ok]   Theorem 1.3: pbar(17m) = -2 H(7,m) mod 17 for all m = 3 mod 8, m <= 20000
+  [ok]   (1.4) Hecke recurrence for pbar(17 Q^2 m), all odd Q < 60 incl. Q = 17, m = 3 mod 8 (8194 cases)
+  [ok]   1 + Q^13 - Q^6 * (+1) = 0 mod 17 for Q = 11 mod 17
+  [ok]   1 + Q^13 - Q^6 * (-1) = 0 mod 17 for Q = 12 mod 17
+  [ok]   Cor. 6.2: Q=11, (m/Q)=-1: pbar(17 Q^(2j) m) = 0 exactly for j = 1 mod 16
+  [ok]   Cor. 6.2: Q=11, (m/Q)=+1: pbar(17 Q^(2j) m) = 0 exactly for j = 4 mod 16
+  [ok]   Cor. 6.2: Q=29, (m/Q)=-1: pbar(17 Q^(2j) m) = 0 exactly for j = 1 mod 16
+  [ok]   Cor. 6.2: Q=29, (m/Q)=+1: pbar(17 Q^(2j) m) = 0 exactly for j = 3 mod 16
+  [ok]   pbar(17 * 11^2 m) = 0 mod 17 when m = 3 mod 8, (-m/11) = 1 (154 cases)
+  [ok]   S(0)=0, s(1)=1, U(0)=1, U(1)=0
+  [ok]   s(4), s(9), s(25) = -56, 30969, -4330535
+  [ok]   Kohnen plus-space support: [q^n]U = [q^n]S = 0 for n = 2,3 mod 4, n <= 520 (exact integers)
+  [ok]   Prop 8.1(i): S = Theta^21 P(F/Theta^4), P(x) = x(2x-1)(16x-1)(16x^2-16x+1)
+  [ok]   Sh_1(S) = Delta E8 (plus-space index-one lift, divisor character 1), n <= 22
+  [ok]   a20(2), a20(3), a20(5) = 456, 50652, -2377410
+  [ok]   normalisation check: q^2-coefficient s(4) + 2^9 s(1) = 456, not s(4) = -56
+  [ok]   Prop 8.1(iii): H_21/2 = 174611/6600 U - S/132 exactly, through q^60
+  [ok]   H_21/2 = 5U + 4S mod 23
+  [ok]   projection onto n = 5 mod 8 of C23 - (7U - S) vanishes mod 23, n <= 520 (Sturm bound 352)
+  [ok]   Wei's extraction: [q^n]C23 = (-1)^n pbar(23n) mod 23, n <= 520
+  [ok]   Theorem 1.5: pbar(23m) = -6 H(10,m) + 2 s(m) mod 23 for m = 5 mod 8, m < 400
+  [ok]   Theorem 1.5 (1.7) for all m = 5 mod 8, m <= 173912
+  [ok]   (1.8) Hecke formula modulo 23, all odd Q < 40 incl. Q = 23 (4277 cases)
+  [ok]   odd Q <= 500 with a20(Q) = 1 + Q^19 mod 23: [5, 13, 17, 31, 97, 103, 139, 167, 173, 181, 313, 421, 449]
+  [ok]   residue table a20(Q), Q^9 mod 23 for Q = 5, 13, 17, 31, 181
+  [ok]   1 + 13^19 - 13^9 = 0 mod 23, so pbar(23*169 m) = 0 if (m/13) = 1
+  [ok]   pbar(23 * 13^2 m) = 0 mod 23 for m = 5 mod 8, (m/13) = 1 (59 cases)
+  [ok]   Cor. 8.2: Q=13, (m/Q)=+1: zeros exactly at j = 1 mod 11
+  [ok]   Cor. 8.2: Q=5, (m/Q)=-1: zeros exactly at j = 12 mod 22
+  [ok]   Cor. 8.2: Q=5, (m/Q)=+1: zeros exactly at j = 15 mod 22
+  [ok]   Cor. 8.2: Q=17, (m/Q)=-1: zeros exactly at j = 8 mod 22
+  [ok]   Cor. 8.2: Q=17, (m/Q)=+1: zeros exactly at j = 16 mod 22
+  [ok]   Cor. 8.2: Q=181, (m/Q)=-1: zeros exactly at j = 1 mod 22
+  [ok]   Cor. 8.2: Q=181, (m/Q)=+1: zeros exactly at j = 15 mod 22
+  [ok]   Q = 31: no automatic zeros
+-- Cohen--Eisenstein congruences mod 17 and 23: 41 passed, 0 failed

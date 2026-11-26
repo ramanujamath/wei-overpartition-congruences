@@ -1,0 +1,163 @@
+\section{The polynomial lift}\label{sec:lift}
+
+\subsection{Identities in weight two}
+\begin{lemma}\label{lem:serre}
+In $\Z[\tfrac16][Y,F]$ one has
+\begin{gather}
+  E_4=Y^2+224YF+256F^2,\qquad E_6=Y^3-528Y^2F-8448YF^2+4096F^3,\label{eq:E4E6}\\
+  \partial_2Y=\frac{-Y^2+80YF}{6},\qquad \partial_2F=\frac{5YF-16F^2}{6},\qquad
+  \partial_2Z=-\frac{(Y+16F)Z}{6}.\label{eq:serreYF}
+\end{gather}
+Moreover $D\Th-\frac{1}{24}E_2\Th=\rho\,\Th$ with $\rho=\frac{-Y+80F}{24}$, and $DJ=16FJ$.
+\end{lemma}
+
+\begin{proof}
+Each identity in \eqref{eq:E4E6} and the first two in \eqref{eq:serreYF} are identities in
+$M_4(\G4)$ or $M_6(\G4)$, whose Sturm bounds are $2$ and $3$, and the first coefficients agree. The
+third follows from the first two, since $Z=Y-16F$. The form $\partial_{1/2}\Th=D\Th-\frac1{24}E_2\Th$
+lies in $M_{5/2}(\G4)$, which has basis $\Th^5,F\Th$ and Sturm bound $1$; comparing $q^0,q^1$ gives
+the identity for $\rho$. Finally $DJ/J=DY/Y-DZ/Z=\partial_2Y/Y-\partial_2Z/Z=16F$ by
+\eqref{eq:serreYF}.
+\end{proof}
+
+\subsection{The filtered form $B_p$}
+Let $p\ge5$. The series $A=\Th^3/Z$ is a weakly holomorphic modular form of weight $-\tfrac12$ on
+$\G4$ with multiplier $\nu_\Th^3$; its only pole is at the cusp $0$, where $Z$ vanishes. Using the
+theta operator \eqref{eq:thetaop} and updating the weight at each step, define
+\begin{equation}\label{eq:Bp}
+  B_p=\vth_p^{m_p}A+\eps_p\,E_{p-1}^{m_p}\,\vth_pA .
+\end{equation}
+Both summands have weight $-\frac12+m_p(p+1)=p(p+2)/2=k_p+\frac12$. By \ref{M:eis},
+\begin{equation}\label{eq:Bpcoef}
+  B_p\equiv(D^{m_p}+\eps_pD)A=\sum_{n\ge0}\bigl(n^{m_p}+\eps_pn\bigr)a(n)\,q^n\pmod p .
+\end{equation}
+By Euler's criterion the factor equals $n\bigl(\leg np+\eps_p\bigr)$. It vanishes for $p\mid n$ and
+for $\leg np=-\eps_p$, and equals $2\eps_pn$ for $\leg np=\eps_p$. We write
+$\varphi_p(X)=X^{m_p}+\eps_pX$.
+
+\subsection{A polynomial numerator}
+For a homogeneous polynomial $U\in\Zp[Y,F]$ of degree $d$ (a form of weight $k=2d$) define
+\begin{equation}\label{eq:Spk}
+  \mathcal S_{p,k}U=E_{p-1}\,\partial_kU+\frac{E_{p-1}\,(Y+304F)+(2k-1)E_{p+1}}{24}\,U .
+\end{equation}
+Here $\partial_k$ is computed with \eqref{eq:serreYF} and the derivation rule, and $E_{p\pm1}$ are written as
+polynomials in $Y,F$ by \eqref{eq:E4E6}.
+
+\begin{lemma}[Polynomial numerator]\label{lem:numerator}
+Put $\Phi_0=1$, $\Phi_{r+1}=\mathcal S_{p,r(p+1)}\Phi_r$ and $\Phi_p=\Phi_{m_p}+\eps_pE_{p-1}^{m_p}\Phi_1$. Then
+$\Phi_r$ is a homogeneous polynomial in $\Zp[Y,F]$ of degree $r(p+1)/2$, $\Phi_p$ is homogeneous of
+degree $h_p$, and
+\begin{equation}\label{eq:BpPhi}
+  B_p=\frac{\Th^3\,\Phi_p(Y,F)}{Z}
+\end{equation}
+as an identity of characteristic-zero $q$-series.
+\end{lemma}
+
+\begin{proof}
+For a form $H$ of integral weight $k$ set
+$\mathcal R_{p,k}H=E_{p-1}\partial_kH+\bigl(\frac{k}{12}-\frac1{24}\bigr)E_{p+1}H-E_{p-1}\rho H$, with $\rho$ as
+in \cref{lem:serre}. If $f$ has weight $w=k-\frac12$, then $D(\Th f)=\Th Df+(\frac1{24}E_2+\rho)\Th f$
+gives $\Th\,\vth_{p,w}f=\mathcal R_{p,k}(\Th f)$. Since $J$ has weight $0$ and $DJ=16FJ$,
+\[
+  \mathcal R_{p,k}(JU)=J\Bigl(E_{p-1}\partial_kU+E_{p-1}(16F-\rho)U+\tfrac{2k-1}{24}E_{p+1}U\Bigr)=J\,\mathcal S_{p,k}U,
+\]
+because $16F-\rho=(Y+304F)/24$. Starting from $\Th A=J=J\Phi_0$ (\cref{lem:dissection}) and iterating
+gives $\Th\,\vth_p^rA=J\Phi_r$ and hence $\Th B_p=J\Phi_p$, that is, $B_p=J\Phi_p/\Th=\Th^3\Phi_p/Z$.
+For $p\ge5$ the forms $E_{p\pm1}$ are $p$-integral and lie in $\Zp[E_4,E_6]\subset\Zp[Y,F]$ by the
+structure theorem for modular forms of level one over $\Zp$. Since $6$ and $24$ are units in $\Zp$,
+$\mathcal S_{p,k}$ preserves $\Zp[Y,F]$ and raises the degree by $(p+1)/2$.
+\end{proof}
+
+\subsection{The lift}
+\begin{theorem}\label{thm:lift}
+Let $p\ge5$. There is a homogeneous polynomial $W_p\in\F_p[Y,F]$ of degree $h_p-1$ with
+$\Phi_p\equiv(Y-16F)\,W_p$ in $\F_p[Y,F]$. Consequently
+\begin{equation}\label{eq:lift}
+  B_p\equiv\Th^3\,W_p(Y,F)\pmod p .
+\end{equation}
+If $\widetilde W_p\in\Zp[Y,F]$ is any homogeneous lift of $W_p$, then $\Th^3\widetilde W_p(Y,F)$ is a
+holomorphic modular form in $M_{k_p+1/2}(\G4)$ whose reduction is $B_p$. This proves \cref{thm:A}.
+\end{theorem}
+
+\begin{proof}
+Evaluate homogeneous polynomials at the point $(Y,F)=(y_0,f_0)=(-\frac14,-\frac1{64})$, which lies on
+the line $Y=16F$ and has $p$-integral coordinates. At this point $E_4=E_6=1$ by \eqref{eq:E4E6}.
+Since $E_{p\pm1}$ is a polynomial in $E_4,E_6$ whose value at $E_4=E_6=1$ is its constant term $1$, we
+also get $E_{p\pm1}(y_0,f_0)=1$. Moreover $y_0+304f_0=-5$.
+
+The derivation $\partial$ maps the ideal $(Z)$ into itself by \eqref{eq:serreYF}. Modulo $Z$ we have
+$Y\equiv16F$, hence $\partial F\equiv\frac{32}3F^2$. If $U$ is homogeneous of degree $d$ and
+$U\equiv cF^d\pmod Z$, then $\partial U\equiv\frac{32}{3}cdF^{d+1}\pmod Z$, and since
+$\frac{32}3f_0=-\frac16$,
+\[
+  (\partial U)(y_0,f_0)=-\frac d6\,U(y_0,f_0).
+\]
+For $k=2d$, \eqref{eq:Spk} therefore gives
+$(\mathcal S_{p,k}U)(y_0,f_0)=\bigl(-\frac{k}{12}+\frac{-5+2k-1}{24}\bigr)U(y_0,f_0)=-\frac14U(y_0,f_0)$. By induction
+$\Phi_r(y_0,f_0)=(-\frac14)^r$, and so
+\[
+  \Phi_p(y_0,f_0)=\Bigl(-\frac14\Bigr)^{m_p}-\frac{\eps_p}{4}.
+\]
+Because $4^{m_p-1}=2^{p-1}\equiv1\pmod p$, we have $(-\frac14)^{m_p}\equiv\eps_p/4$, so this value
+vanishes in $\F_p$. Since $\Phi_p$ is homogeneous of degree $h_p$, $\Phi_p(y_0,f_0)=f_0^{h_p}\Phi_p(16,1)$,
+so the reduction $\overline\Phi_p$ vanishes at the point $(16:1)$ of $\mathbb P^1(\F_p)$. A binary form
+over a field that vanishes at $(16:1)$ is divisible by $Y-16F$. This gives $W_p$.
+
+Reducing \eqref{eq:BpPhi} modulo $p$ and using that $Z\in1+q\Z[[q]]$ is a unit gives \eqref{eq:lift}.
+Finally $\Th^3\widetilde W_p(Y,F)$ is a polynomial in holomorphic forms on $\G4$, of weight
+$\frac32+2(h_p-1)=k_p+\frac12$.
+\end{proof}
+
+\begin{example}\label{ex:W5}
+For $p=5$ the recursion gives, in $\F_5[Y,F]$,
+\[
+  W_5=Y^5F^3+4Y^4F^4+4Y^3F^5+2YF^7+4F^8,
+\]
+and $\Th^3W_5\equiv\sum(n^3-n)\op(4n)q^n\pmod5$. The program \texttt{check\_lift.py} carries out
+the recursion of \cref{lem:numerator} inside $\F_p[Y,F]$ for $p=5,7,\dots,23$, performs the division by
+$Y-16F$, and compares $\Th^3W_p$ with the right side of \eqref{eq:Bpcoef} well beyond the degree of
+$W_p$.
+\end{example}
+
+\begin{remark}[Why the sign is forced]\label{rem:sign}
+The proof shows that, at the point $(y_0,f_0)$, each operator $\mathcal S_{p,k}$ acts as
+multiplication by $-\frac14$, exactly as $D$ acts on $q^{-1/4}$. Hence
+$\Phi_p(y_0,f_0)=\varphi_p(-\frac14)$. Now $\leg{-1/4}{p}=\leg{-1}p=-\eps_p$, and $\varphi_p$ vanishes on
+the class $\leg np=-\eps_p$, so $\varphi_p(-\frac14)\equiv0$. With the opposite sign one would get
+$(-\frac14)^{m_p}+\eps_p\frac14\equiv\frac{\eps_p}{2}\not\equiv0$, and the divisibility by $Y-16F$ fails.
+This explains the choice of sign in \eqref{eq:Bp}.
+\end{remark}
+
+\subsection{Support and Hecke operators}
+\begin{lemma}[Support]\label{lem:support}
+Let $p\ge5$, and let $f$ be obtained from $B_p$ by applying a polynomial in the operators $T(Q^2)$,
+$Q$ odd, $Q\ne p$, together with $U(4)$. Then $\coef nf=0$ unless $p\nmid n$ and $\leg np=\eps_p$.
+Consequently, for squarefree $t$ with $\leg tp\ne\eps_p$, every Shimura sum
+$\sum_d\psi(d)d^{k-1}\coef{tn^2/d^2}f$ vanishes.
+\end{lemma}
+
+\begin{proof}
+For $B_p$ this is \eqref{eq:Bpcoef}. The indices $Q^2n$, $n$, $n/Q^2$ and $4n$ all lie in the same
+class of $\leg{\cdot}{p}$. In a Shimura sum the indices are $tr^2$, which are either divisible by $p$ or
+have character $\leg tp$.
+\end{proof}
+
+Let $Q\ne p$ be an odd prime. Applying \eqref{eq:hecke} with $k=k_p$ to a holomorphic lift of $B_p$ and
+reducing defines $B_p|T(Q^2)$ modulo $p$; the result does not depend on the lift. Since $k_p$ is odd,
+$Q^{k_p-1}\equiv1$, $Q^{2k_p-1}\equiv Q$ and $\varphi_p(Q^2n)\equiv Q^2\varphi_p(n)\pmod p$, we obtain:
+
+\begin{lemma}[Hecke action on the filter]\label{lem:heckefilter}
+For every odd prime $Q\ne p$ and every $n\ge0$,
+\[
+  \coef n\bigl(B_p|T(Q^2)\bigr)\equiv Q^2\varphi_p(n)\Bigl(a(Q^2n)+Q^{-2}\leg{-n}{Q}a(n)+Q^{-3}a\Bigl(\frac n{Q^2}\Bigr)\Bigr)\pmod p .
+\]
+\end{lemma}
+
+\begin{proposition}[Hecke annihilation at the characteristic]\label{prop:Tp2}
+For every prime $p\ge5$, $B_p\,|\,T(p^2)\equiv0\pmod p$.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{eq:hecke} with $Q=p$ to a lift. Since $k_p\ge17$, the last two terms vanish modulo
+$p$. The remaining term is $\coef{p^2n}B_p$, which is $0$ by \eqref{eq:Bpcoef}.
+\end{proof}

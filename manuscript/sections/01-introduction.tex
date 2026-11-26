@@ -1,0 +1,183 @@
+\section{Introduction and statement of results}\label{sec:intro}
+
+An \emph{overpartition} of a nonnegative integer $n$ is a partition of $n$ in which the first
+occurrence of each distinct part may be overlined. Their number $\op(n)$ has the generating
+function
+\begin{equation}\label{eq:genfun}
+  \sum_{n\ge0}\op(n)q^n=\prod_{m\ge1}\frac{1+q^m}{1-q^m}=\frac{1}{\Th(-q)},
+  \qquad \Th(q)=\sum_{r\in\Z}q^{r^2}.
+\end{equation}
+Because $1/\Th(-q)$ is, up to a power of $q$, a weakly holomorphic modular form of weight $-1/2$,
+the arithmetic of $\op(n)$ along arithmetic progressions can be studied with modular forms of
+half-integral weight. Treneer~\cite{Treneer06} showed that congruences of Ramanujan type
+$\op(\ell Q^3n)\equiv0\pmod \ell$ exist in abundance. Ryan, Sirolli, Villegas-Morales and
+Zheng~\cite{RSVZ} made such families explicit for $\ell\le 19$ by means of Hecke eigenforms.
+In March 2026 Wei~\cite{Wei} proved two new congruences modulo $11$ and $13$. Wei also recorded
+four further families, modulo $7$, $17$, $19$ and $23$, which were supported numerically but
+not proved. The present paper proves those four families and develops the structure that
+lies behind them.
+
+Throughout, $p$ denotes a prime number and $Q$ an odd prime, used as an auxiliary Hecke prime.
+We put
+\[
+  a(n)=\op(4n),\qquad m_p=\frac{p+1}{2},\qquad \eps_p=(-1)^{m_p},
+\]
+with the convention $a(x)=0$ unless $x$ is a nonnegative integer. The Legendre symbol
+$\leg{\cdot}{p}$ takes the value $0$ on multiples of $p$, and $\leg{\cdot}{Q}$ for an odd
+prime~$Q$ is understood in the same way. All other notation is collected in \cref{sec:notation}.
+
+\subsection{A holomorphic lift of the character filter}
+The common source of our results is an explicit holomorphic modular form that represents a
+quadratic-character filter of $\sum a(n)q^n$. Let $F=\eta(4\tau)^8/\eta(2\tau)^4=
+\sum_{n\ \mathrm{odd}}\sigma_1(n)q^n$ and $Y=\Th^4$; both are modular forms of weight $2$ on $\G4$.
+
+\begin{theorem}[Polynomial lift; \cref{thm:lift}]\label{thm:A}
+Let $p\ge5$ be prime and $h_p=m_p^2$. There is an explicit homogeneous polynomial
+$W_p\in\F_p[Y,F]$ of degree $h_p-1$ such that
+\begin{equation}\label{eq:A}
+  \sum_{n\ge0}\bigl(n^{m_p}+\eps_p n\bigr)\op(4n)\,q^n\;\equiv\;\Th^3\,W_p(Y,F)\pmod p .
+\end{equation}
+In particular the left side is the reduction modulo $p$ of a holomorphic modular form of weight
+$p(p+2)/2$ on $\G4$ with the theta multiplier. Its coefficients vanish unless
+$\leg{n}{p}=\eps_p$, and on that class $n^{m_p}+\eps_pn\equiv 2\eps_pn\pmod p$.
+\end{theorem}
+
+The polynomial $W_p$ is produced by a recursion inside $\F_p[Y,F]$
+(\cref{lem:numerator}). Its existence reduces to a single divisibility by $Y-16F=\Th(-q)^4$,
+and that divisibility is proved by evaluating at one point. For example,
+$W_5=Y^5F^3+4Y^4F^4+4Y^3F^5+2YF^7+4F^8$.
+
+\subsection{Wei's four families}
+\begin{theorem}[Modulo $7$; \cref{sec:mod7}]\label{thm:mod7}
+For all $n\ge0$,
+\[
+  \op(896n+176)\equiv\op(896n+688)\equiv\op(896n+816)\equiv0\pmod7 .
+\]
+Equivalently, $\op(16m)\equiv0\pmod 7$ whenever $m\equiv3\pmod8$ and $\leg{m}{7}=1$.
+\end{theorem}
+
+Let $\Hc_{r}=\sum_{n\ge0}H(r,n)q^n$ denote Cohen's Eisenstein series of weight $r+\tfrac12$
+(\cref{subsec:cohen}).
+
+\begin{theorem}[Modulo $17$; \cref{sec:mod17}]\label{thm:mod17}
+For every positive integer $m\equiv3\pmod8$,
+\begin{equation}\label{eq:mod17}
+  \op(17m)\equiv-2H(7,m)\pmod{17}.
+\end{equation}
+For every odd prime $Q$ (including $Q=17$) and every such $m$,
+\begin{equation}\label{eq:mod17hecke}
+  \op(17Q^2m)\equiv\Bigl(1+Q^{13}-Q^{6}\leg{-m}{Q}\Bigr)\op(17m)-Q^{13}\op\Bigl(\frac{17m}{Q^2}\Bigr)
+  \pmod{17}.
+\end{equation}
+In particular $\op(17Q^2m)\equiv0\pmod{17}$ if $Q\equiv11\pmod{17}$ and $\leg{-m}{Q}=1$, or if
+$Q\equiv12\pmod{17}$ and $\leg{-m}{Q}=-1$. The case $Q=11$ is Wei's congruence
+$\op(17\cdot11^2m)\equiv0$ for $m\equiv3\pmod 8$ and $\leg{m}{11}=-1$.
+\end{theorem}
+
+\begin{theorem}[Modulo $19$; \cref{sec:mod19}]\label{thm:mod19}
+If $m\equiv3\pmod8$ and $\leg{m}{19}=1$, then
+\begin{align}
+  a(13^2m)&\equiv\Bigl(12-9\leg{m}{13}\Bigr)a(m)-8\,a\Bigl(\frac{m}{13^2}\Bigr)\pmod{19},\label{eq:mod19a}\\
+  a(17^2m)&\equiv\Bigl(14-5\leg{m}{17}\Bigr)a(m)-7\,a\Bigl(\frac{m}{17^2}\Bigr)\pmod{19}.\label{eq:mod19b}
+\end{align}
+Consequently $\op(4\cdot17^2m)\equiv0\pmod{19}$ if in addition $\leg{m}{17}=-1$; this is Wei's
+conjecture modulo $19$.
+\end{theorem}
+
+Let $\Delta E_8=\sum_{n\ge1}a_{20}(n)q^n$ be the normalized cusp form of weight $20$ on $\SL$,
+and let $\mathcal S=\sum s(n)q^n$ be the cusp form of weight $21/2$ in Kohnen's plus space defined in
+\eqref{eq:US}. The two are related by $\Sh_1^+(\mathcal S)=\Delta E_8$.
+
+\begin{theorem}[Modulo $23$; \cref{sec:mod23}]\label{thm:mod23}
+For every positive integer $m\equiv5\pmod8$,
+\begin{equation}\label{eq:mod23}
+  \op(23m)\equiv-6H(10,m)+2s(m)\pmod{23}.
+\end{equation}
+For every odd prime $Q$,
+\begin{equation}\label{eq:mod23hecke}
+  \op(23Q^2m)\equiv\Bigl(a_{20}(Q)-Q^{9}\leg{m}{Q}\Bigr)\op(23m)-Q^{19}\op\Bigl(\frac{23m}{Q^2}\Bigr)
+   -6\bigl(1+Q^{19}-a_{20}(Q)\bigr)H(10,m)\pmod{23}.
+\end{equation}
+If $a_{20}(Q)\equiv1+Q^{19}\pmod{23}$, the last term vanishes. This holds for $Q=13$, and then
+$\op(23\cdot13^2m)\equiv0\pmod{23}$ whenever $\leg{m}{13}=1$; this is Wei's congruence modulo $23$.
+\end{theorem}
+
+\subsection{Hecke structure in characteristics $5$, $13$ and $17$}
+Write $B_p$ for the reduction modulo $p$ of the holomorphic form in \cref{thm:A}, so that
+$\coef{n}B_p=(n^{m_p}+\eps_pn)\,a(n)$. We use the Hecke operators $T(Q^2)$ of half-integral weight
+normalized as in \eqref{eq:hecke}.
+
+\begin{theorem}[Characteristic $5$; \cref{sec:mod5}]\label{thm:mod5}
+For every odd prime $Q\ne5$ one has $B_5\,|\,T(Q^2)\equiv(1+Q)B_5\pmod5$. Equivalently, for every
+$n\ge1$ with $\leg{n}{5}=-1$,
+\[
+  a(Q^2n)\equiv Q^{-2}\Bigl(1+Q-\leg{-n}{Q}\Bigr)a(n)-Q^{-3}a\Bigl(\frac{n}{Q^2}\Bigr)\pmod5 .
+\]
+In particular, if $\leg{n}{5}=-1$, $Q\equiv3\pmod5$, $Q\nmid n$ and $\leg{-n}{Q}=-1$, then
+$\op(4Q^{2j}n)\equiv0\pmod5$ for every $j\equiv1\pmod4$.
+\end{theorem}
+
+For $p=13$ and $p=17$ the filtered form is no longer an eigenform. It does, however, generate a
+very small Hecke module.
+
+\begin{theorem}[Characteristics $13$ and $17$; \cref{sec:packets,sec:hurwitz,sec:shimura}]\label{thm:packets}
+Let $p\in\{13,17\}$, $\Lambda_{13}=\{1,2,4\}$ and $\Lambda_{17}=\{0,3,4,5\}$. There are nonzero
+forms $e_{p,\lambda}$, $\lambda\in\Lambda_p$, such that $B_p=\sum_{\lambda}e_{p,\lambda}$. For every odd prime
+$Q\ne p$ there are scalars $\alpha_{p,\lambda}(Q)\in\F_p$ with
+\[
+  e_{p,\lambda}\,|\,T(Q^2)\equiv\alpha_{p,\lambda}(Q)\,e_{p,\lambda}\pmod p,
+  \qquad \alpha_{p,\lambda}(3)=\lambda,\qquad \alpha_{p,4}(Q)=1+Q .
+\]
+Moreover:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Uniform periodicity.)} Put $L_{13}=2184$ and $L_{17}=4896$. For every odd prime
+  $Q\ne p$, every $n\ge1$ with $\leg{n}{p}=-1$, and every $j\ge0$,
+  \[
+    \op\bigl(4Q^{2(j+L_p)}n\bigr)\equiv\op\bigl(4Q^{2j}n\bigr)\pmod p .
+  \]
+  For individual $Q$ much shorter periods occur; for instance the period is $4$ for
+  $(p,Q)=(13,109)$.
+\item \textup{(Hurwitz class numbers.)} If $H(n)$ is the Hurwitz class number and $N_p$ keeps
+  only the indices with $\leg{n}{p}=-1$, then
+  \[
+    e_{13,4}\equiv N_{13}\bigl(7H(n)+2H(4n)\bigr),\qquad e_{17,4}\equiv N_{17}\bigl(9H(n)+3H(4n)\bigr)
+  \]
+  as $q$-series modulo $13$ and $17$, respectively.
+\item \textup{(Explicit eigenvalues.)} With $A_2=2E_2(2\tau)-E_2(\tau)$ and
+  $\Delta_2=\eta(\tau)^8\eta(2\tau)^8$,
+  \[
+    \alpha_{13,1}(Q)\equiv\coef{Q}\bigl(\Delta_2A_2^3\bigr)\pmod{13}.
+  \]
+  Similar formulas for the other components are given in \cref{thm:sh13,thm:sh17}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Further results and organization}
+Besides the theorems above we obtain:
+\begin{itemize}
+\item closed formulas and infinite vanishing towers for $\op(\ell Q^{2j}m)$ for
+  $\ell\in\{5,7,17,19,23\}$ (\cref{cor:tower17,cor:mod19towers,cor:mod7towers,cor:tower23,cor:tower5});
+\item periodicity of $j\mapsto\op(4Q^{2j}n)\bmod p$ for every prime $p\ge5$ and every odd prime $Q\ne p$,
+  with an explicit but large period (\cref{thm:uniform});
+\item explicit level-two Shimura images of the characteristic-$13$ and characteristic-$17$
+  components, including a weight-$34$ form of filtration exactly $34$ (\cref{sec:shimura});
+\item a comparison with the Hecke modules of Ryan et~al.~\cite{RSVZ}, including an exact
+  separation of coefficient sectors and an eigensystem that both constructions share in
+  characteristic~$5$ (\cref{sec:literature}).
+\end{itemize}
+
+\Cref{sec:notation} fixes notation and \cref{sec:certificates} collects the tools that turn
+finite coefficient computations into proofs. \Cref{sec:lift} proves \cref{thm:A}.
+\Cref{sec:mod7,sec:mod17,sec:mod19,sec:mod23} prove Wei's four families. \Cref{sec:mod5}
+treats characteristic~$5$. \Cref{sec:packets,sec:hurwitz,sec:shimura} prove \cref{thm:packets}.
+\Cref{sec:uniform} gives the uniform periodicity bound, \cref{sec:literature} discusses prior work,
+and \cref{sec:computations} describes the computations.
+
+\subsection*{Classical inputs and finite computations}
+We use the following classical results as stated in the literature: the structure of modular forms of
+half-integral weight on $\G4$, Sturm's theorem, the Radu--Sellers criterion, Cohen's Eisenstein
+series, the Shimura correspondence with its Hecke equivariance, and the commutation of $U(4)$ and the
+Fricke involution with the odd Hecke operators. Every finite computation used in a proof is a
+coefficient comparison up to an explicit Sturm-type bound, made after the relevant modularity has
+been established. All of these computations are reproduced by the programs described in
+\cref{sec:computations}.

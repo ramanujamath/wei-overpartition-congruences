@@ -1,0 +1,49 @@
+== projected Hecke relations modulo 19 and 7 ==
+  [ok]   p=19: overpartition table reaches 4 Q^2 B = 7398400
+  [ok]   p=19, Q=13: [q^n](B|T(Q^2) - 14 B) = 0 for all n <= 6400, n = 3 mod 8 (379 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 338, 1: 364, 2: 357, 4: 353, 5: 366, 6: 360, 7: 357}
+  [ok]       Thm 1.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/19)=1, n <= 10946
+  [ok]   p=19, Q=17: [q^n](B|T(Q^2) - 18 B) = 0 for all n <= 6400, n = 3 mod 8 (379 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 337, 1: 354, 2: 358, 4: 344, 5: 360, 6: 356, 7: 359}
+  [ok]       Thm 1.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/19)=1, n <= 6401
+  [ok]   13^-2, 13^-3, 17^-2, 17^-3 = 9, 8, 5, 7 mod 19
+  [ok]   Wei's mod-19 progression: pbar(4 * 17^2 m) = 0 when m = 3 mod 8, (m/19)=1, (m/17)=-1 (181 cases)
+  [ok]   Cor. 7.3: closed form for a(Q^(2j) m), Q=13, chi_Q=+1
+  [ok]   Cor. 7.3: closed form for a(Q^(2j) m), Q=13, chi_Q=-1
+  [ok]       zeros exactly at j = 6 mod 18
+  [ok]   Cor. 7.3: closed form for a(Q^(2j) m), Q=17, chi_Q=+1
+  [ok]   Cor. 7.3: closed form for a(Q^(2j) m), Q=17, chi_Q=-1
+  [ok]       zeros exactly at j = 1 mod 9
+  [ok]   p=7: overpartition table reaches 4 Q^2 B = 3936256
+  [ok]   p=7, Q=3: [q^n](B|T(Q^2) - 4 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 109444
+  [ok]   p=7, Q=5: [q^n](B|T(Q^2) - 6 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 39400
+  [ok]   p=7, Q=11: [q^n](B|T(Q^2) - 5 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 8140
+  [ok]   p=7, Q=13: [q^n](B|T(Q^2) - 0 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 5828
+  [ok]   p=7, Q=17: [q^n](B|T(Q^2) - 4 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 3408
+  [ok]   p=7, Q=19: [q^n](B|T(Q^2) - 6 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 2728
+  [ok]   p=7, Q=23: [q^n](B|T(Q^2) - 3 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 1862
+  [ok]   p=7, Q=29: [q^n](B|T(Q^2) - 2 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 1171
+  [ok]   p=7, Q=31: [q^n](B|T(Q^2) - 4 B) = 0 for all n <= 1024, n = 3 mod 8 (55 nontrivial)
+  [info]     off-class diagnostic (number of nonzero errors on n = r mod 8): {0: 46, 1: 52, 2: 48, 4: 35, 5: 38, 6: 48, 7: 46}
+  [ok]       Prop 7.4: a(Q^2 n) = (lambda - Q^-2 (-n/Q)) a(n) - Q^-3 a(n/Q^2), n = 3 mod 8, (n/7)=1, n <= 1024
+  [ok]   mu_Q = Q^2 lambda_Q matches Table 3
+  [ok]   Cor. 7.5: pbar(4 * 5^2 n) = 0 mod 7 for n = 3 mod 8, (n/7)=1, (n/5)=-1 (35 cases)
+  [ok]   Cor. 7.5: pbar(4 * 19^2 n) = 0 mod 7 for n = 3 mod 8, (n/7)=1, (n/19)=+1 (0 cases)
+  [ok]   Cor. 7.5: u_j = u_0 (3 2^j - 2 3^j) vanishes exactly for j = 1 mod 6
+-- projected Hecke relations modulo 19 and 7: 36 passed, 0 failed
